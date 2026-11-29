@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		037A6D15AE6D3154D408551F /* BufferConverter.swift in Sources */ = {isa = PBXBuildFile; fileRef = C769EAF59C1B3592BDC99FC6 /* BufferConverter.swift */; };
 		06ADD70F3C90928577EC1929 /* FuzzyGrader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5DFCFA6BE90CCA2C554C1F51 /* FuzzyGrader.swift */; };
 		0908E15114635F365C703F0B /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9258191CABC65729FB4A54F /* SettingsView.swift */; };
 		0A3BD2A0F47D4B8D1FE8F14F /* biology-basics.json in Resources */ = {isa = PBXBuildFile; fileRef = 0EA9DED8281DE5747FC881A4 /* biology-basics.json */; };
@@ -101,6 +102,7 @@
 		BB5252A221DA6BC31AD58EA4 /* CommandLexicon.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = CommandLexicon.json; sourceTree = "<group>"; };
 		C49B77498254BC0AD962A842 /* TextNormalizer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextNormalizer.swift; sourceTree = "<group>"; };
 		C68C614DD8753C61AD85C779 /* EarCardsApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EarCardsApp.swift; sourceTree = "<group>"; };
+		C769EAF59C1B3592BDC99FC6 /* BufferConverter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BufferConverter.swift; sourceTree = "<group>"; };
 		CA80718C2EFDF8B3DED88873 /* RemoteCommandController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoteCommandController.swift; sourceTree = "<group>"; };
 		CD9F8FC7FABD0FE5E0D2A283 /* SessionState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionState.swift; sourceTree = "<group>"; };
 		D8B8B46EAB432FE92845B9A9 /* FoundationModelGrader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FoundationModelGrader.swift; sourceTree = "<group>"; };
@@ -164,6 +166,7 @@
 			children = (
 				9ADE75707CB682A18A1F88CD /* AudioEngineHub.swift */,
 				5778D45ECB65F0132E92BEF1 /* AudioSessionManager.swift */,
+				C769EAF59C1B3592BDC99FC6 /* BufferConverter.swift */,
 				768E7536DCE3AB8E55426A8E /* Earcons.swift */,
 			);
 			path = Audio;
@@ -431,6 +434,7 @@
 				7F8436C62E572309390BA092 /* AppState.swift in Sources */,
 				3684FC805008C540048F29F0 /* AudioEngineHub.swift in Sources */,
 				24AEA5987B312AD288FDCD23 /* AudioSessionManager.swift in Sources */,
+				037A6D15AE6D3154D408551F /* BufferConverter.swift in Sources */,
 				6F31F160B924ACF68D417623 /* CommandParser.swift in Sources */,
 				8006FCDE9B71CE98B7B64C29 /* DeckImporter.swift in Sources */,
 				8D755FE14D60FC1BEFE19264 /* DeckListView.swift in Sources */,
