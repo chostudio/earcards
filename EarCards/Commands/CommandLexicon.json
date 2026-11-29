@@ -1,0 +1,16 @@
+{
+  "next": ["next", "skip", "next card", "go forward", "forward"],
+  "back": ["back", "previous", "go back", "last card", "go backward"],
+  "replay": ["replay", "repeat", "say that again", "again", "what"],
+  "loopOn": ["loop", "loop on", "loop this", "keep repeating"],
+  "loopOff": ["loop off", "stop looping", "no loop"],
+  "slower": ["slower", "slow down"],
+  "faster": ["faster", "speed up"],
+  "reveal": ["i don't know", "i dont know", "no idea", "pass", "reveal", "tell me"],
+  "markHard": ["mark hard", "that was hard", "hard"],
+  "markEasy": ["mark easy", "that was easy", "easy"],
+  "pause": ["pause", "hold on", "wait"],
+  "resume": ["resume", "continue", "keep going"],
+  "stop": ["stop", "end session", "i'm done", "im done", "quit"],
+  "remaining": ["how many left", "how many are left", "how many cards left"]
+}

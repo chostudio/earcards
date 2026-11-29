@@ -1,0 +1,10 @@
+{
+  "name": "Spanish Greetings",
+  "language": "en-US",
+  "cards": [
+    { "front": "How do you say hello in Spanish?", "back": "hola" },
+    { "front": "How do you say thank you in Spanish?", "back": "gracias" },
+    { "front": "How do you say goodbye in Spanish?", "back": "adiós", "alternates": ["adios", "chao"] },
+    { "front": "How do you say please in Spanish?", "back": "por favor" }
+  ]
+}

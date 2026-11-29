@@ -1,0 +1,20 @@
+import Foundation
+
+/// A finished utterance: what the user said in one turn.
+struct Utterance: Sendable, Equatable {
+    var transcript: String
+}
+
+/// How the session gets the user's speech. Two implementations share this interface:
+/// `PushToTalkInput` (hold the screen while talking) and `AlwaysListeningInput` (talk any time,
+/// including over the app's own voice).
+@MainActor
+protocol InputController: AnyObject {
+    /// Called when the user begins speaking (used to cut off text to speech).
+    var onSpeechStart: (() -> Void)? { get set }
+    /// Called with each finished utterance.
+    var onUtterance: ((Utterance) -> Void)? { get set }
+
+    func activate() async throws
+    func deactivate() async
+}

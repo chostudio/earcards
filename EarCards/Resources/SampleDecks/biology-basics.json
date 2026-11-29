@@ -1,0 +1,11 @@
+{
+  "name": "Biology Basics",
+  "language": "en-US",
+  "cards": [
+    { "front": "What organelle produces most of a cell's energy?", "back": "mitochondria", "alternates": ["the mitochondria", "mitochondrion"] },
+    { "front": "What molecule carries genetic information?", "back": "DNA", "alternates": ["deoxyribonucleic acid"] },
+    { "front": "What process do plants use to turn light into food?", "back": "photosynthesis" },
+    { "front": "What is the basic unit of life?", "back": "the cell", "alternates": ["cell", "cells"] },
+    { "front": "What gas do humans exhale as waste?", "back": "carbon dioxide", "alternates": ["CO2"] }
+  ]
+}

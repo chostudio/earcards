@@ -1,0 +1,730 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		06ADD70F3C90928577EC1929 /* FuzzyGrader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5DFCFA6BE90CCA2C554C1F51 /* FuzzyGrader.swift */; };
+		0908E15114635F365C703F0B /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9258191CABC65729FB4A54F /* SettingsView.swift */; };
+		0A3BD2A0F47D4B8D1FE8F14F /* biology-basics.json in Resources */ = {isa = PBXBuildFile; fileRef = 0EA9DED8281DE5747FC881A4 /* biology-basics.json */; };
+		188B76DAE6DDA543EE0F2815 /* SM2SchedulerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B40DB7649CE882445B185545 /* SM2SchedulerTests.swift */; };
+		21D8547128A15C8C49FB6ED1 /* SessionState.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD9F8FC7FABD0FE5E0D2A283 /* SessionState.swift */; };
+		24AEA5987B312AD288FDCD23 /* AudioSessionManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5778D45ECB65F0132E92BEF1 /* AudioSessionManager.swift */; };
+		2922619E6DE602B0E0AB36BD /* TextNormalizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = C49B77498254BC0AD962A842 /* TextNormalizer.swift */; };
+		34AFE4319311D117CEB5CB52 /* StartReviewIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 450B7099CAE0165E59914AD0 /* StartReviewIntent.swift */; };
+		3684FC805008C540048F29F0 /* AudioEngineHub.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9ADE75707CB682A18A1F88CD /* AudioEngineHub.swift */; };
+		3BA85318CB8D6849D12D8815 /* Speaker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D14FF9EB01E44685CF75F83 /* Speaker.swift */; };
+		3E500FC1CA868BF886E573C6 /* InputController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6659E3C203D0DE742C78581F /* InputController.swift */; };
+		41308BC543C37DA26DB053B7 /* GraderChainTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0377700ED74BC341589380FE /* GraderChainTests.swift */; };
+		4475227B5B8DCC43244A3B34 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E66B502B35269E69BA5BE02 /* Models.swift */; };
+		4D2D6C485C84AC29B9CCA40F /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 3040466E60813C4839DFCD71 /* Assets.xcassets */; };
+		5A52845E1ED49FEF97793D87 /* AlwaysListeningInput.swift in Sources */ = {isa = PBXBuildFile; fileRef = 88B8D2C8A1A246469795764C /* AlwaysListeningInput.swift */; };
+		61CB3DBAB23C325855F2A081 /* ReviewQueue.swift in Sources */ = {isa = PBXBuildFile; fileRef = 837BEEE0689CD4536E48FDAD /* ReviewQueue.swift */; };
+		68B782405B509FFD195539A6 /* LegacySFTranscriber.swift in Sources */ = {isa = PBXBuildFile; fileRef = 567E1F4F31785AA53B6C4826 /* LegacySFTranscriber.swift */; };
+		6942A60E03DCF02F628E34D3 /* EarCardsApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = C68C614DD8753C61AD85C779 /* EarCardsApp.swift */; };
+		6D6645D03017BCD13818CB16 /* SessionCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B2648423E71EF9FA964B3DE /* SessionCoordinator.swift */; };
+		6F31F160B924ACF68D417623 /* CommandParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64EA6B0E4B2414F18DF8EE8F /* CommandParser.swift */; };
+		7ABCBC1350E5595F6E99EA67 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B09C65BE2420C9FB34F212B4 /* HomeView.swift */; };
+		7B99FAC3D06FCABD30533C68 /* PhoneticGrader.swift in Sources */ = {isa = PBXBuildFile; fileRef = AEEBD8069975C6D66D6B7F0C /* PhoneticGrader.swift */; };
+		7E948C6451D9DDEA59C4D60D /* Transcriber.swift in Sources */ = {isa = PBXBuildFile; fileRef = 931061036AA6E5D5013276C4 /* Transcriber.swift */; };
+		7F8436C62E572309390BA092 /* AppState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F4189CE2C67FF7E5349A389 /* AppState.swift */; };
+		8006FCDE9B71CE98B7B64C29 /* DeckImporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = B35F4CCA19E8B41B5AD1BDC8 /* DeckImporter.swift */; };
+		8A17C5F483C3B9D781EEC059 /* Earcons.swift in Sources */ = {isa = PBXBuildFile; fileRef = 768E7536DCE3AB8E55426A8E /* Earcons.swift */; };
+		8D755FE14D60FC1BEFE19264 /* DeckListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED329F27C5427943463781EC /* DeckListView.swift */; };
+		8E10A7D0365C85A2B311BF42 /* PushToTalkInput.swift in Sources */ = {isa = PBXBuildFile; fileRef = 58B4755FC278F3FDF7D42B7E /* PushToTalkInput.swift */; };
+		9A6CBEEF0007AE64CF007A8C /* EmbeddingGrader.swift in Sources */ = {isa = PBXBuildFile; fileRef = E4C201762101812F8B6F98D0 /* EmbeddingGrader.swift */; };
+		C3E5A8E1D1F463B15023967E /* SM2Scheduler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D7BFC346541A0D9914DAFC7 /* SM2Scheduler.swift */; };
+		C6C54178F2B7C19C567BD0A8 /* RemoteCommandController.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA80718C2EFDF8B3DED88873 /* RemoteCommandController.swift */; };
+		D11C66CE5D6C95629A1FFE70 /* VoiceActivityDetector.swift in Sources */ = {isa = PBXBuildFile; fileRef = 13A0AE6D7065A52940C1D54B /* VoiceActivityDetector.swift */; };
+		D143723B68BDDB5D31F4898C /* VoiceCommand.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C856CB0595A9E1D777377FA /* VoiceCommand.swift */; };
+		D14EF8C1D9BF34C9F3BA4E3D /* SpeechAnalyzerTranscriber.swift in Sources */ = {isa = PBXBuildFile; fileRef = 02F38A6EB5BFC8F1B91F2EAA /* SpeechAnalyzerTranscriber.swift */; };
+		D680EC852269030965174C45 /* AnswerGrader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 54F450D254A9B9463ECD52E5 /* AnswerGrader.swift */; };
+		E4376376900216B4C02A17AE /* PocketModeController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F5426A3776EC6C868970738 /* PocketModeController.swift */; };
+		EC130972862CCD661B413925 /* CommandParserTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 66E2FDE90643B5B80A41F02F /* CommandParserTests.swift */; };
+		EC61CF7F2C5AEA052A76FBBC /* FoundationModelGrader.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8B8B46EAB432FE92845B9A9 /* FoundationModelGrader.swift */; };
+		ED32F75902AE905D391F989D /* GraderChain.swift in Sources */ = {isa = PBXBuildFile; fileRef = E57B3D5E95E25E8346949586 /* GraderChain.swift */; };
+		F313845A5D723BFD5716EB20 /* SessionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0209A43BDE0E2091A4FE6E7A /* SessionView.swift */; };
+		F6EDFC9E5692B2DA0DF60376 /* spanish-greetings.json in Resources */ = {isa = PBXBuildFile; fileRef = A76A7A64353263A93BB480CE /* spanish-greetings.json */; };
+		FBBB0CAD1C180E81ED472EF0 /* CommandLexicon.json in Resources */ = {isa = PBXBuildFile; fileRef = BB5252A221DA6BC31AD58EA4 /* CommandLexicon.json */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		47E5344EB8D57F1F8BC93E60 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 05CAC6DB48765DCC95D7DADF /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = E61B5B5DA9865197DADAAB43;
+			remoteInfo = EarCards;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		0209A43BDE0E2091A4FE6E7A /* SessionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionView.swift; sourceTree = "<group>"; };
+		02F38A6EB5BFC8F1B91F2EAA /* SpeechAnalyzerTranscriber.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeechAnalyzerTranscriber.swift; sourceTree = "<group>"; };
+		0377700ED74BC341589380FE /* GraderChainTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GraderChainTests.swift; sourceTree = "<group>"; };
+		0EA9DED8281DE5747FC881A4 /* biology-basics.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "biology-basics.json"; sourceTree = "<group>"; };
+		13A0AE6D7065A52940C1D54B /* VoiceActivityDetector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceActivityDetector.swift; sourceTree = "<group>"; };
+		3040466E60813C4839DFCD71 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		33BFD9F44DFEE338A45821B7 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		3C856CB0595A9E1D777377FA /* VoiceCommand.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceCommand.swift; sourceTree = "<group>"; };
+		44FBAF701F2BB7B849B7DCC7 /* EarCardsTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = EarCardsTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		450B7099CAE0165E59914AD0 /* StartReviewIntent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StartReviewIntent.swift; sourceTree = "<group>"; };
+		4B2648423E71EF9FA964B3DE /* SessionCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionCoordinator.swift; sourceTree = "<group>"; };
+		4D14FF9EB01E44685CF75F83 /* Speaker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Speaker.swift; sourceTree = "<group>"; };
+		4F4189CE2C67FF7E5349A389 /* AppState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppState.swift; sourceTree = "<group>"; };
+		54F450D254A9B9463ECD52E5 /* AnswerGrader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnswerGrader.swift; sourceTree = "<group>"; };
+		567E1F4F31785AA53B6C4826 /* LegacySFTranscriber.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LegacySFTranscriber.swift; sourceTree = "<group>"; };
+		5778D45ECB65F0132E92BEF1 /* AudioSessionManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioSessionManager.swift; sourceTree = "<group>"; };
+		58B4755FC278F3FDF7D42B7E /* PushToTalkInput.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PushToTalkInput.swift; sourceTree = "<group>"; };
+		5DFCFA6BE90CCA2C554C1F51 /* FuzzyGrader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FuzzyGrader.swift; sourceTree = "<group>"; };
+		5E66B502B35269E69BA5BE02 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		64EA6B0E4B2414F18DF8EE8F /* CommandParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CommandParser.swift; sourceTree = "<group>"; };
+		6659E3C203D0DE742C78581F /* InputController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InputController.swift; sourceTree = "<group>"; };
+		66E2FDE90643B5B80A41F02F /* CommandParserTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CommandParserTests.swift; sourceTree = "<group>"; };
+		6F5426A3776EC6C868970738 /* PocketModeController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PocketModeController.swift; sourceTree = "<group>"; };
+		768E7536DCE3AB8E55426A8E /* Earcons.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Earcons.swift; sourceTree = "<group>"; };
+		7D7BFC346541A0D9914DAFC7 /* SM2Scheduler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SM2Scheduler.swift; sourceTree = "<group>"; };
+		837BEEE0689CD4536E48FDAD /* ReviewQueue.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReviewQueue.swift; sourceTree = "<group>"; };
+		88B8D2C8A1A246469795764C /* AlwaysListeningInput.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlwaysListeningInput.swift; sourceTree = "<group>"; };
+		8A1A330F18606BAF11471890 /* EarCards.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = EarCards.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		931061036AA6E5D5013276C4 /* Transcriber.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Transcriber.swift; sourceTree = "<group>"; };
+		9ADE75707CB682A18A1F88CD /* AudioEngineHub.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioEngineHub.swift; sourceTree = "<group>"; };
+		A76A7A64353263A93BB480CE /* spanish-greetings.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "spanish-greetings.json"; sourceTree = "<group>"; };
+		AEEBD8069975C6D66D6B7F0C /* PhoneticGrader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneticGrader.swift; sourceTree = "<group>"; };
+		B09C65BE2420C9FB34F212B4 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+		B2EC99333C244B974AF993E1 /* .gitkeep */ = {isa = PBXFileReference; path = .gitkeep; sourceTree = "<group>"; };
+		B35F4CCA19E8B41B5AD1BDC8 /* DeckImporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeckImporter.swift; sourceTree = "<group>"; };
+		B40DB7649CE882445B185545 /* SM2SchedulerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SM2SchedulerTests.swift; sourceTree = "<group>"; };
+		BB5252A221DA6BC31AD58EA4 /* CommandLexicon.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = CommandLexicon.json; sourceTree = "<group>"; };
+		C49B77498254BC0AD962A842 /* TextNormalizer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextNormalizer.swift; sourceTree = "<group>"; };
+		C68C614DD8753C61AD85C779 /* EarCardsApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EarCardsApp.swift; sourceTree = "<group>"; };
+		CA80718C2EFDF8B3DED88873 /* RemoteCommandController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoteCommandController.swift; sourceTree = "<group>"; };
+		CD9F8FC7FABD0FE5E0D2A283 /* SessionState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionState.swift; sourceTree = "<group>"; };
+		D8B8B46EAB432FE92845B9A9 /* FoundationModelGrader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FoundationModelGrader.swift; sourceTree = "<group>"; };
+		D9258191CABC65729FB4A54F /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		E4C201762101812F8B6F98D0 /* EmbeddingGrader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmbeddingGrader.swift; sourceTree = "<group>"; };
+		E57B3D5E95E25E8346949586 /* GraderChain.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GraderChain.swift; sourceTree = "<group>"; };
+		ED329F27C5427943463781EC /* DeckListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeckListView.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		0288A89CC5C9EB79ECDCEEC3 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				3040466E60813C4839DFCD71 /* Assets.xcassets */,
+				36F582A753706199D52AFD16 /* Earcons */,
+				12C7960AE3C14159E236AE61 /* SampleDecks */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		0922CD51D8A9D5B38E0CF861 /* EarCards */ = {
+			isa = PBXGroup;
+			children = (
+				33BFD9F44DFEE338A45821B7 /* Info.plist */,
+				59D6CF8A396AF4C6D1C6A66C /* App */,
+				244C9E19CC9EBA51488B8064 /* Audio */,
+				5893D2619D5C53018C0C2CFC /* Commands */,
+				ED7F608B3E98A55858EE43D0 /* Features */,
+				E74CB9A5D641509A8AAE9ABD /* Grading */,
+				6A90E15C5E2128A74D25CE75 /* Input */,
+				530B187A8EB216E35A994252 /* Intents */,
+				0972B18F48F5D83A77C55AF0 /* Persistence */,
+				0288A89CC5C9EB79ECDCEEC3 /* Resources */,
+				B45D666E58EA82D003A5B369 /* Session */,
+				5AF1B0C17F82BF5AB4E52452 /* Speech */,
+				6BEE095461AABBBD70DEA81B /* SRS */,
+			);
+			path = EarCards;
+			sourceTree = "<group>";
+		};
+		0972B18F48F5D83A77C55AF0 /* Persistence */ = {
+			isa = PBXGroup;
+			children = (
+				B35F4CCA19E8B41B5AD1BDC8 /* DeckImporter.swift */,
+				5E66B502B35269E69BA5BE02 /* Models.swift */,
+			);
+			path = Persistence;
+			sourceTree = "<group>";
+		};
+		12C7960AE3C14159E236AE61 /* SampleDecks */ = {
+			isa = PBXGroup;
+			children = (
+				0EA9DED8281DE5747FC881A4 /* biology-basics.json */,
+				A76A7A64353263A93BB480CE /* spanish-greetings.json */,
+			);
+			path = SampleDecks;
+			sourceTree = "<group>";
+		};
+		244C9E19CC9EBA51488B8064 /* Audio */ = {
+			isa = PBXGroup;
+			children = (
+				9ADE75707CB682A18A1F88CD /* AudioEngineHub.swift */,
+				5778D45ECB65F0132E92BEF1 /* AudioSessionManager.swift */,
+				768E7536DCE3AB8E55426A8E /* Earcons.swift */,
+			);
+			path = Audio;
+			sourceTree = "<group>";
+		};
+		36F582A753706199D52AFD16 /* Earcons */ = {
+			isa = PBXGroup;
+			children = (
+				B2EC99333C244B974AF993E1 /* .gitkeep */,
+			);
+			path = Earcons;
+			sourceTree = "<group>";
+		};
+		47B850844AE2C9CBEE36924F /* EarCardsTests */ = {
+			isa = PBXGroup;
+			children = (
+				66E2FDE90643B5B80A41F02F /* CommandParserTests.swift */,
+				0377700ED74BC341589380FE /* GraderChainTests.swift */,
+				B40DB7649CE882445B185545 /* SM2SchedulerTests.swift */,
+			);
+			path = EarCardsTests;
+			sourceTree = "<group>";
+		};
+		530B187A8EB216E35A994252 /* Intents */ = {
+			isa = PBXGroup;
+			children = (
+				450B7099CAE0165E59914AD0 /* StartReviewIntent.swift */,
+			);
+			path = Intents;
+			sourceTree = "<group>";
+		};
+		57B32FAD4A05788CB2FE67C2 /* Home */ = {
+			isa = PBXGroup;
+			children = (
+				B09C65BE2420C9FB34F212B4 /* HomeView.swift */,
+			);
+			path = Home;
+			sourceTree = "<group>";
+		};
+		5893D2619D5C53018C0C2CFC /* Commands */ = {
+			isa = PBXGroup;
+			children = (
+				BB5252A221DA6BC31AD58EA4 /* CommandLexicon.json */,
+				64EA6B0E4B2414F18DF8EE8F /* CommandParser.swift */,
+				3C856CB0595A9E1D777377FA /* VoiceCommand.swift */,
+			);
+			path = Commands;
+			sourceTree = "<group>";
+		};
+		59D6CF8A396AF4C6D1C6A66C /* App */ = {
+			isa = PBXGroup;
+			children = (
+				4F4189CE2C67FF7E5349A389 /* AppState.swift */,
+				C68C614DD8753C61AD85C779 /* EarCardsApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		5AF1B0C17F82BF5AB4E52452 /* Speech */ = {
+			isa = PBXGroup;
+			children = (
+				567E1F4F31785AA53B6C4826 /* LegacySFTranscriber.swift */,
+				4D14FF9EB01E44685CF75F83 /* Speaker.swift */,
+				02F38A6EB5BFC8F1B91F2EAA /* SpeechAnalyzerTranscriber.swift */,
+				931061036AA6E5D5013276C4 /* Transcriber.swift */,
+				13A0AE6D7065A52940C1D54B /* VoiceActivityDetector.swift */,
+			);
+			path = Speech;
+			sourceTree = "<group>";
+		};
+		6A90E15C5E2128A74D25CE75 /* Input */ = {
+			isa = PBXGroup;
+			children = (
+				88B8D2C8A1A246469795764C /* AlwaysListeningInput.swift */,
+				6659E3C203D0DE742C78581F /* InputController.swift */,
+				58B4755FC278F3FDF7D42B7E /* PushToTalkInput.swift */,
+			);
+			path = Input;
+			sourceTree = "<group>";
+		};
+		6BEE095461AABBBD70DEA81B /* SRS */ = {
+			isa = PBXGroup;
+			children = (
+				837BEEE0689CD4536E48FDAD /* ReviewQueue.swift */,
+				7D7BFC346541A0D9914DAFC7 /* SM2Scheduler.swift */,
+			);
+			path = SRS;
+			sourceTree = "<group>";
+		};
+		8908987204EAE1CED1E1F825 = {
+			isa = PBXGroup;
+			children = (
+				0922CD51D8A9D5B38E0CF861 /* EarCards */,
+				47B850844AE2C9CBEE36924F /* EarCardsTests */,
+				A3E279751CB342CCC794CF1B /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		A3E279751CB342CCC794CF1B /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				8A1A330F18606BAF11471890 /* EarCards.app */,
+				44FBAF701F2BB7B849B7DCC7 /* EarCardsTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		A72906931DC105885832472B /* Session */ = {
+			isa = PBXGroup;
+			children = (
+				0209A43BDE0E2091A4FE6E7A /* SessionView.swift */,
+			);
+			path = Session;
+			sourceTree = "<group>";
+		};
+		B45D666E58EA82D003A5B369 /* Session */ = {
+			isa = PBXGroup;
+			children = (
+				6F5426A3776EC6C868970738 /* PocketModeController.swift */,
+				CA80718C2EFDF8B3DED88873 /* RemoteCommandController.swift */,
+				4B2648423E71EF9FA964B3DE /* SessionCoordinator.swift */,
+				CD9F8FC7FABD0FE5E0D2A283 /* SessionState.swift */,
+			);
+			path = Session;
+			sourceTree = "<group>";
+		};
+		B4D498A63A02028490D06C3C /* DeckEditor */ = {
+			isa = PBXGroup;
+			children = (
+				ED329F27C5427943463781EC /* DeckListView.swift */,
+			);
+			path = DeckEditor;
+			sourceTree = "<group>";
+		};
+		D481B3D09B0FD9AF810FACD0 /* Settings */ = {
+			isa = PBXGroup;
+			children = (
+				D9258191CABC65729FB4A54F /* SettingsView.swift */,
+			);
+			path = Settings;
+			sourceTree = "<group>";
+		};
+		E74CB9A5D641509A8AAE9ABD /* Grading */ = {
+			isa = PBXGroup;
+			children = (
+				54F450D254A9B9463ECD52E5 /* AnswerGrader.swift */,
+				E4C201762101812F8B6F98D0 /* EmbeddingGrader.swift */,
+				D8B8B46EAB432FE92845B9A9 /* FoundationModelGrader.swift */,
+				5DFCFA6BE90CCA2C554C1F51 /* FuzzyGrader.swift */,
+				E57B3D5E95E25E8346949586 /* GraderChain.swift */,
+				AEEBD8069975C6D66D6B7F0C /* PhoneticGrader.swift */,
+				C49B77498254BC0AD962A842 /* TextNormalizer.swift */,
+			);
+			path = Grading;
+			sourceTree = "<group>";
+		};
+		ED7F608B3E98A55858EE43D0 /* Features */ = {
+			isa = PBXGroup;
+			children = (
+				B4D498A63A02028490D06C3C /* DeckEditor */,
+				57B32FAD4A05788CB2FE67C2 /* Home */,
+				A72906931DC105885832472B /* Session */,
+				D481B3D09B0FD9AF810FACD0 /* Settings */,
+			);
+			path = Features;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		A4C84B3ABBBA3ED369F61818 /* EarCardsTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 547C06B4B7AD967AAEEDDBBC /* Build configuration list for PBXNativeTarget "EarCardsTests" */;
+			buildPhases = (
+				EC145BA9FC0FAF0FE2E7BB98 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				733FC3A13420C571ACA2187A /* PBXTargetDependency */,
+			);
+			name = EarCardsTests;
+			packageProductDependencies = (
+			);
+			productName = EarCardsTests;
+			productReference = 44FBAF701F2BB7B849B7DCC7 /* EarCardsTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		E61B5B5DA9865197DADAAB43 /* EarCards */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 8C0D49AACE18F0B478F5468A /* Build configuration list for PBXNativeTarget "EarCards" */;
+			buildPhases = (
+				011BFCC41EC952B994D50AFD /* Sources */,
+				11F7B8A4ED7102B637572B02 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = EarCards;
+			packageProductDependencies = (
+			);
+			productName = EarCards;
+			productReference = 8A1A330F18606BAF11471890 /* EarCards.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		05CAC6DB48765DCC95D7DADF /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					A4C84B3ABBBA3ED369F61818 = {
+						DevelopmentTeam = "";
+					};
+					E61B5B5DA9865197DADAAB43 = {
+						DevelopmentTeam = "";
+					};
+				};
+			};
+			buildConfigurationList = 9100935A69BB8FE549C391D9 /* Build configuration list for PBXProject "EarCards" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 8908987204EAE1CED1E1F825;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = A3E279751CB342CCC794CF1B /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				E61B5B5DA9865197DADAAB43 /* EarCards */,
+				A4C84B3ABBBA3ED369F61818 /* EarCardsTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		11F7B8A4ED7102B637572B02 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4D2D6C485C84AC29B9CCA40F /* Assets.xcassets in Resources */,
+				FBBB0CAD1C180E81ED472EF0 /* CommandLexicon.json in Resources */,
+				0A3BD2A0F47D4B8D1FE8F14F /* biology-basics.json in Resources */,
+				F6EDFC9E5692B2DA0DF60376 /* spanish-greetings.json in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		011BFCC41EC952B994D50AFD /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5A52845E1ED49FEF97793D87 /* AlwaysListeningInput.swift in Sources */,
+				D680EC852269030965174C45 /* AnswerGrader.swift in Sources */,
+				7F8436C62E572309390BA092 /* AppState.swift in Sources */,
+				3684FC805008C540048F29F0 /* AudioEngineHub.swift in Sources */,
+				24AEA5987B312AD288FDCD23 /* AudioSessionManager.swift in Sources */,
+				6F31F160B924ACF68D417623 /* CommandParser.swift in Sources */,
+				8006FCDE9B71CE98B7B64C29 /* DeckImporter.swift in Sources */,
+				8D755FE14D60FC1BEFE19264 /* DeckListView.swift in Sources */,
+				6942A60E03DCF02F628E34D3 /* EarCardsApp.swift in Sources */,
+				8A17C5F483C3B9D781EEC059 /* Earcons.swift in Sources */,
+				9A6CBEEF0007AE64CF007A8C /* EmbeddingGrader.swift in Sources */,
+				EC61CF7F2C5AEA052A76FBBC /* FoundationModelGrader.swift in Sources */,
+				06ADD70F3C90928577EC1929 /* FuzzyGrader.swift in Sources */,
+				ED32F75902AE905D391F989D /* GraderChain.swift in Sources */,
+				7ABCBC1350E5595F6E99EA67 /* HomeView.swift in Sources */,
+				3E500FC1CA868BF886E573C6 /* InputController.swift in Sources */,
+				68B782405B509FFD195539A6 /* LegacySFTranscriber.swift in Sources */,
+				4475227B5B8DCC43244A3B34 /* Models.swift in Sources */,
+				7B99FAC3D06FCABD30533C68 /* PhoneticGrader.swift in Sources */,
+				E4376376900216B4C02A17AE /* PocketModeController.swift in Sources */,
+				8E10A7D0365C85A2B311BF42 /* PushToTalkInput.swift in Sources */,
+				C6C54178F2B7C19C567BD0A8 /* RemoteCommandController.swift in Sources */,
+				61CB3DBAB23C325855F2A081 /* ReviewQueue.swift in Sources */,
+				C3E5A8E1D1F463B15023967E /* SM2Scheduler.swift in Sources */,
+				6D6645D03017BCD13818CB16 /* SessionCoordinator.swift in Sources */,
+				21D8547128A15C8C49FB6ED1 /* SessionState.swift in Sources */,
+				F313845A5D723BFD5716EB20 /* SessionView.swift in Sources */,
+				0908E15114635F365C703F0B /* SettingsView.swift in Sources */,
+				3BA85318CB8D6849D12D8815 /* Speaker.swift in Sources */,
+				D14EF8C1D9BF34C9F3BA4E3D /* SpeechAnalyzerTranscriber.swift in Sources */,
+				34AFE4319311D117CEB5CB52 /* StartReviewIntent.swift in Sources */,
+				2922619E6DE602B0E0AB36BD /* TextNormalizer.swift in Sources */,
+				7E948C6451D9DDEA59C4D60D /* Transcriber.swift in Sources */,
+				D11C66CE5D6C95629A1FFE70 /* VoiceActivityDetector.swift in Sources */,
+				D143723B68BDDB5D31F4898C /* VoiceCommand.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		EC145BA9FC0FAF0FE2E7BB98 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				EC130972862CCD661B413925 /* CommandParserTests.swift in Sources */,
+				41308BC543C37DA26DB053B7 /* GraderChainTests.swift in Sources */,
+				188B76DAE6DDA543EE0F2815 /* SM2SchedulerTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		733FC3A13420C571ACA2187A /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = E61B5B5DA9865197DADAAB43 /* EarCards */;
+			targetProxy = 47E5344EB8D57F1F8BC93E60 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		291A567727A4517103B4D250 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.chostudio.earcards.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/EarCards.app/EarCards";
+			};
+			name = Debug;
+		};
+		426A6DC644C26A4192A0308A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = "";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		4A5FED76B93328CC8BB68B44 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = EarCards/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = EarCards;
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "EarCards listens for your spoken answers and voice commands like next, replay and loop.";
+				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "EarCards turns your spoken answers into text on your device so it can grade them.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.chostudio.earcards;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		55A2B55ACB5F7462B2A6A169 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = EarCards/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = EarCards;
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "EarCards listens for your spoken answers and voice commands like next, replay and loop.";
+				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "EarCards turns your spoken answers into text on your device so it can grade them.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.chostudio.earcards;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		A6311E4553DBF0C56FBD687A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		F00F73EEC47241DC27A4551F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.chostudio.earcards.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/EarCards.app/EarCards";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		547C06B4B7AD967AAEEDDBBC /* Build configuration list for PBXNativeTarget "EarCardsTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				291A567727A4517103B4D250 /* Debug */,
+				F00F73EEC47241DC27A4551F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		8C0D49AACE18F0B478F5468A /* Build configuration list for PBXNativeTarget "EarCards" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				55A2B55ACB5F7462B2A6A169 /* Debug */,
+				4A5FED76B93328CC8BB68B44 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		9100935A69BB8FE549C391D9 /* Build configuration list for PBXProject "EarCards" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A6311E4553DBF0C56FBD687A /* Debug */,
+				426A6DC644C26A4192A0308A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 05CAC6DB48765DCC95D7DADF /* Project object */;
+}

@@ -1,0 +1,54 @@
+name: EarCards
+options:
+  bundleIdPrefix: com.chostudio
+  deploymentTarget:
+    iOS: "26.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    TARGETED_DEVICE_FAMILY: "1,2"
+    DEVELOPMENT_TEAM: ""
+targets:
+  EarCards:
+    type: application
+    platform: iOS
+    sources:
+      - path: EarCards
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.chostudio.earcards
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: EarCards
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_NSMicrophoneUsageDescription: "EarCards listens for your spoken answers and voice commands like next, replay and loop."
+        INFOPLIST_KEY_NSSpeechRecognitionUsageDescription: "EarCards turns your spoken answers into text on your device so it can grade them."
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad: "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
+    info:
+      path: EarCards/Info.plist
+      properties:
+        UIBackgroundModes: [audio]
+  EarCardsTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: EarCardsTests
+    dependencies:
+      - target: EarCards
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: com.chostudio.earcards.tests
+schemes:
+  EarCards:
+    build:
+      targets:
+        EarCards: all
+        EarCardsTests: [test]
+    test:
+      targets:
+        - EarCardsTests
