@@ -1,4 +1,4 @@
-import AVFoundation
+@preconcurrency import AVFoundation
 
 /// Converts PCM buffers between formats (sample rate, channel count, sample type).
 /// One instance per source/destination pair; safe to call from the audio thread.

@@ -14,6 +14,10 @@ protocol InputController: AnyObject {
     var onSpeechStart: (() -> Void)? { get set }
     /// Called with each finished utterance.
     var onUtterance: ((Utterance) -> Void)? { get set }
+    /// Words to bias recognition toward (the deck's answers), where the engine supports it.
+    var contextualStrings: [String] { get set }
+    /// True while the user is mid-utterance.
+    var isCapturing: Bool { get }
 
     func activate() async throws
     func deactivate() async

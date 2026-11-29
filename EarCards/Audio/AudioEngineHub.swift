@@ -1,4 +1,4 @@
-import AVFoundation
+@preconcurrency import AVFoundation
 import os
 
 /// The single AVAudioEngine shared by speech output and speech input.

@@ -7,6 +7,8 @@ import Foundation
 final class AlwaysListeningInput: InputController {
     var onSpeechStart: (() -> Void)?
     var onUtterance: ((Utterance) -> Void)?
+    var contextualStrings: [String] = []
+    private(set) var isCapturing = false
 
     func activate() async throws {
         // TODO: start the hub with voice processing, run VAD on every buffer, open a transcriber pass per utterance.
