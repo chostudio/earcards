@@ -8,12 +8,18 @@ final class Deck {
     var name: String
     /// BCP 47 code used to pick the text to speech voice and recognizer locale, for example "en-US".
     var language: String
+    /// Language the answers are spoken in, when different from the prompts (a Spanish vocabulary
+    /// deck asks in English and expects Spanish). Picks the recognizer locale.
+    var answerLanguage: String?
     @Relationship(deleteRule: .cascade, inverse: \Card.deck) var cards: [Card] = []
 
-    init(name: String, language: String = "en-US") {
+    init(name: String, language: String = "en-US", answerLanguage: String? = nil) {
         self.name = name
         self.language = language
+        self.answerLanguage = answerLanguage
     }
+
+    var recognitionLanguage: String { answerLanguage ?? language }
 }
 
 /// One flashcard: the prompt that is read aloud, the expected answer, and accepted alternates.

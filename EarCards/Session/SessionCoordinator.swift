@@ -43,6 +43,8 @@ final class SessionCoordinator {
     @ObservationIgnored private var lastReview: (card: Card, previous: SRSState, log: ReviewLog)?
     @ObservationIgnored private var gradedWhileLooping: Set<UUID> = []
     @ObservationIgnored private var tornDown = false
+    /// One recognizer per answer language, created on first use.
+    @ObservationIgnored private var transcribers: [String: any Transcriber] = [:]
 
     init(settings: AppState, modelContext: ModelContext) {
         self.settings = settings
@@ -73,11 +75,8 @@ final class SessionCoordinator {
             return
         }
 
-        let language = available.first?.deck?.language ?? "en-US"
-        let transcriber = await TranscriberFactory.make(locale: Locale(identifier: language))
-        do {
-            try await transcriber.prepare()
-        } catch {
+        let language = available.first?.deck?.recognitionLanguage ?? "en-US"
+        guard let transcriber = await transcriber(for: language) else {
             fail("Speech recognition is not available. Check Settings, Privacy, Speech Recognition.")
             return
         }
@@ -91,7 +90,7 @@ final class SessionCoordinator {
         case .alwaysListening:
             input = AlwaysListeningInput(hub: hub, transcriber: transcriber)
         }
-        input.contextualStrings = available.flatMap { [$0.back] + $0.alternates }
+        input.contextualStrings = available.flatMap { [$0.back] + $0.alternates } + parser.phrases
         input.onSpeechStart = { [weak self] in self?.bargeIn() }
         input.onUtterance = { [weak self] utterance in
             Task { await self?.handleUtterance(utterance.transcript) }
@@ -145,10 +144,26 @@ final class SessionCoordinator {
                                 cardIndex: queue.position + 1,
                                 cardCount: queue.cardIDs.count)
         flow = Task {
+            await useRecognizer(for: card)
             await speak(card.front, card: card)
             guard !Task.isCancelled, state == .speakingPrompt(cardID: id) else { return }
             startListening(id)
         }
+    }
+
+    /// Switches recognition to the card's answer language (for example Spanish answers).
+    private func useRecognizer(for card: Card) async {
+        let language = card.deck?.recognitionLanguage ?? "en-US"
+        guard let input, let transcriber = await transcriber(for: language), input.transcriber !== transcriber else { return }
+        input.transcriber = transcriber
+    }
+
+    private func transcriber(for language: String) async -> (any Transcriber)? {
+        if let existing = transcribers[language] { return existing }
+        let made = await TranscriberFactory.make(locale: Locale(identifier: language))
+        do { try await made.prepare() } catch { return nil }
+        transcribers[language] = made
+        return made
     }
 
     private func startListening(_ id: UUID) {

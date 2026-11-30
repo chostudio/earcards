@@ -12,14 +12,16 @@ struct FoundationModelGrader: AnswerGrader {
               !spoken.trimmingCharacters(in: .whitespaces).isEmpty else { return nil }
 
         let session = LanguageModelSession(instructions: """
-            You grade spoken flashcard answers. The student's answer came from speech recognition, \
-            so ignore spelling, homophones and filler words. Mark it correct if it means the same \
-            as the expected answer, partial if it is incomplete or only partly right, wrong otherwise. \
-            Feedback is one short sentence a teacher would say out loud, and mentions the expected \
-            answer unless the student was correct.
+            You grade spoken flashcard answers. The student's words come from speech recognition, \
+            which often mishears: if the words would sound like the expected answer when read \
+            aloud, the student said it. Ignore spelling and filler words. Mark it correct if it \
+            means the same as the expected answer, partial if it is incomplete or only partly \
+            right, wrong otherwise. Feedback is at most ten words, said out loud by a friendly \
+            teacher, and names the expected answer unless the student was correct.
             """)
-        let accepted = ([expected] + alternates).joined(separator: " | ")
-        let prompt = "Expected answer: \(accepted)\nStudent said: \(spoken)"
+        var prompt = "Expected answer: \(expected)"
+        if !alternates.isEmpty { prompt += "\nAlso accepted: \(alternates.joined(separator: ", "))" }
+        prompt += "\nStudent said: \(spoken)"
         do {
             let response = try await session.respond(to: prompt, generating: LLMVerdict.self)
             let verdict: Verdict = switch response.content.judgement {
@@ -27,7 +29,10 @@ struct FoundationModelGrader: AnswerGrader {
             case .partial: .partial
             case .wrong: .wrong
             }
-            return GradeResult(verdict: verdict, confidence: 0.75, feedback: response.content.feedback)
+            // Long or odd feedback is replaced by the standard line.
+            let feedback = response.content.feedback
+            let usable = feedback.split(separator: " ").count <= 14 && !feedback.contains("|")
+            return GradeResult(verdict: verdict, confidence: 0.75, feedback: usable ? feedback : nil)
         } catch {
             return nil
         }

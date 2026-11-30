@@ -10,7 +10,7 @@ final class PushToTalkInput: InputController {
     private(set) var isCapturing = false
 
     private let hub: AudioEngineHub
-    private let transcriber: any Transcriber
+    var transcriber: any Transcriber
     private var tapID: UUID?
     private var collectTask: Task<String, Never>?
 

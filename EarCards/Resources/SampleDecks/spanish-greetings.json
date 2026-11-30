@@ -1,6 +1,7 @@
 {
   "name": "Spanish Greetings",
   "language": "en-US",
+  "answerLanguage": "es-MX",
   "cards": [
     { "front": "How do you say hello in Spanish?", "back": "hola" },
     { "front": "How do you say thank you in Spanish?", "back": "gracias" },

@@ -14,6 +14,9 @@ struct CommandParser: Sendable {
 
     static let politeness: Set<String> = ["ok", "okay", "please", "um", "uh", "hey", "so", "and", "now", "um", "alright", "earcards"]
 
+    /// Every command phrase, used to bias speech recognition toward commands.
+    var phrases: [String] { Array(table.keys) }
+
     init(lexicon: [VoiceCommand: [String]]) {
         var table: [String: VoiceCommand] = [:]
         for (command, phrases) in lexicon {

@@ -34,10 +34,17 @@ enum TranscriberError: Error {
 
 /// Chooses the best transcriber for this device and locale.
 enum TranscriberFactory {
-    static func make(locale: Locale) async -> any Transcriber {
-        if SpeechTranscriber.isAvailable,
-           let supported = await SpeechTranscriber.supportedLocale(equivalentTo: locale) {
-            return SpeechAnalyzerTranscriber(locale: supported)
+    static func make(locale: Locale, kind: SpeechAnalyzerTranscriber.Kind = .dictation) async -> any Transcriber {
+        switch kind {
+        case .dictation:
+            if let supported = await DictationTranscriber.supportedLocale(equivalentTo: locale) {
+                return SpeechAnalyzerTranscriber(locale: supported, kind: .dictation)
+            }
+        case .speech:
+            if SpeechTranscriber.isAvailable,
+               let supported = await SpeechTranscriber.supportedLocale(equivalentTo: locale) {
+                return SpeechAnalyzerTranscriber(locale: supported, kind: .speech)
+            }
         }
         return LegacySFTranscriber(locale: locale)
     }

@@ -12,6 +12,7 @@ struct DeckImporter {
         }
         var name: String
         var language: String
+        var answerLanguage: String?
         var cards: [CardFile]
     }
 
@@ -35,14 +36,14 @@ struct DeckImporter {
             guard !front.isEmpty, let back = answers.first else { continue }
             cards.append(.init(front: front, back: back, alternates: Array(answers.dropFirst())))
         }
-        return DeckFile(name: name, language: language, cards: cards)
+        return DeckFile(name: name, language: language, answerLanguage: nil, cards: cards)
     }
 
     /// Inserts a parsed deck into SwiftData.
     @MainActor
     @discardableResult
     func insert(_ file: DeckFile, into context: ModelContext) -> Deck {
-        let deck = Deck(name: file.name, language: file.language)
+        let deck = Deck(name: file.name, language: file.language, answerLanguage: file.answerLanguage)
         context.insert(deck)
         for cardFile in file.cards {
             let card = Card(front: cardFile.front, back: cardFile.back, alternates: cardFile.alternates ?? [])

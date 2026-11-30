@@ -14,7 +14,9 @@ final class AlwaysListeningInput: InputController {
     private(set) var isCapturing = false
 
     private let hub: AudioEngineHub
-    private let transcriber: any Transcriber
+    var transcriber: any Transcriber {
+        didSet { pipeline.setTranscriber(transcriber) }
+    }
     private let pipeline: Pipeline
     private var tapID: UUID?
     /// Utterance work runs one step at a time, in order.
@@ -97,7 +99,7 @@ final class AlwaysListeningInput: InputController {
             set { lock.withLock { _onEvent = newValue } }
         }
 
-        private let transcriber: any Transcriber
+        private var transcriber: any Transcriber
         private let lock = NSLock()
         private var _onEvent: (@Sendable (VoiceActivityDetector.Event) -> Void)?
         private var inUtterance = false
@@ -109,9 +111,13 @@ final class AlwaysListeningInput: InputController {
             self.transcriber = transcriber
         }
 
+        func setTranscriber(_ new: any Transcriber) {
+            lock.withLock { transcriber = new }
+        }
+
         func process(_ buffer: AVAudioPCMBuffer) {
             let event = vad.process(buffer)
-            let streaming = lock.withLock { () -> Bool in
+            let (streaming, transcriber) = lock.withLock { () -> (Bool, any Transcriber) in
                 if !inUtterance, let copy = buffer.copy() as? AVAudioPCMBuffer {
                     preroll.append(copy)
                     prerollFrames += copy.frameLength
@@ -121,7 +127,7 @@ final class AlwaysListeningInput: InputController {
                         preroll.removeFirst()
                     }
                 }
-                return inUtterance
+                return (inUtterance, self.transcriber)
             }
             if streaming { transcriber.append(buffer) }
             if let event { onEvent?(event) }
@@ -129,10 +135,10 @@ final class AlwaysListeningInput: InputController {
 
         /// Flushes the pre-roll into the transcriber and starts streaming live audio.
         func beginUtterance() {
-            let buffered = lock.withLock { () -> [AVAudioPCMBuffer] in
+            let (buffered, transcriber) = lock.withLock { () -> ([AVAudioPCMBuffer], any Transcriber) in
                 inUtterance = true
                 defer { preroll.removeAll(); prerollFrames = 0 }
-                return preroll
+                return (preroll, self.transcriber)
             }
             buffered.forEach(transcriber.append)
         }

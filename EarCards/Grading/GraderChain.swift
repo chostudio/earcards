@@ -23,7 +23,12 @@ struct GraderChain: Sendable {
         var tentative: GradeResult?
         for grader in graders {
             guard let result = await grader.grade(spoken: spoken, expected: expected, alternates: alternates) else { continue }
-            if result.confidence >= minimumConfidence { return result }
+            if result.confidence >= minimumConfidence {
+                // A later, stricter grader may not take away partial credit an earlier one found
+                // ("carbon" for "carbon dioxide" stays partial even if the model says wrong).
+                if let tentative, Self.rank(tentative.verdict) > Self.rank(result.verdict) { return tentative }
+                return result
+            }
             if tentative == nil || Self.rank(result.verdict) > Self.rank(tentative!.verdict) {
                 tentative = result
             }

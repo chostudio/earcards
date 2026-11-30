@@ -16,6 +16,8 @@ protocol InputController: AnyObject {
     var onUtterance: ((Utterance) -> Void)? { get set }
     /// Words to bias recognition toward (the deck's answers), where the engine supports it.
     var contextualStrings: [String] { get set }
+    /// The recognizer used for the next utterance (switched per card for other-language answers).
+    var transcriber: any Transcriber { get set }
     /// True while the user is mid-utterance.
     var isCapturing: Bool { get }
 
