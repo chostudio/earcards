@@ -22,6 +22,7 @@ final class AudioEngineHub {
 
     private(set) var isRunning = false
     private var isConfigured = false
+    private var configObserver: NSObjectProtocol?
 
     /// The format mic buffers arrive in (valid after `start`).
     var inputFormat: AVAudioFormat { engine.inputNode.outputFormat(forBus: 0) }
@@ -41,16 +42,41 @@ final class AudioEngineHub {
             engine.connect(speechNode, to: engine.mainMixerNode, format: playbackFormat)
             engine.connect(earconNode, to: engine.mainMixerNode, format: playbackFormat)
 
-            let broadcaster = mic
             let format = input.outputFormat(forBus: 0)
-            input.installTap(onBus: 0, bufferSize: 1024, format: format) { buffer, time in
-                broadcaster.broadcast(buffer, time)
-            }
+            input.installTap(onBus: 0, bufferSize: 1024, format: format, block: Self.tapBlock(for: mic))
             isConfigured = true
+            // Enabling voice processing, route changes (AirPods) and sample-rate changes make iOS
+            // reconfigure audio and stop the engine. Restart it, or the session goes silent.
+            configObserver = NotificationCenter.default.addObserver(
+                forName: .AVAudioEngineConfigurationChange, object: engine, queue: .main
+            ) { [weak self] _ in
+                MainActor.assumeIsolated {
+                    sessionLog.info("audio: engine configuration changed, restarting")
+                    try? self?.restart()
+                }
+            }
         }
         engine.prepare()
         try engine.start()
         isRunning = true
+    }
+
+    /// The mic tap runs on the audio thread. It must be built outside the main actor: a closure
+    /// written inside a @MainActor method inherits that isolation and traps when iOS calls it on
+    /// the audio thread (found by the simulator tour).
+    nonisolated private static func tapBlock(for mic: MicBroadcaster) -> AVAudioNodeTapBlock {
+        { buffer, time in mic.broadcast(buffer, time) }
+    }
+
+    /// Makes sure the engine is running before playing anything.
+    func ensureRunning() {
+        guard isConfigured, isRunning, !engine.isRunning else { return }
+        do {
+            try engine.start()
+            sessionLog.info("audio: engine restarted before playback")
+        } catch {
+            sessionLog.error("audio: engine restart failed: \(error.localizedDescription)")
+        }
     }
 
     /// Restarts after an interruption or configuration change.
@@ -61,6 +87,8 @@ final class AudioEngineHub {
     }
 
     func stop() {
+        if let configObserver { NotificationCenter.default.removeObserver(configObserver) }
+        configObserver = nil
         speechNode.stop()
         earconNode.stop()
         engine.stop()

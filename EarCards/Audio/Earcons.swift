@@ -33,6 +33,7 @@ final class EarconPlayer {
 
     func play(_ earcon: Earcon) {
         guard hub.isRunning else { return }
+        hub.ensureRunning()
         let buffer = cache[earcon] ?? render(earcon)
         cache[earcon] = buffer
         if !hub.earconNode.isPlaying { hub.earconNode.play() }

@@ -189,6 +189,28 @@ SM-2 on each card's `SRSState` (ease, interval, repetitions, due date). Due card
 - [ ] Device testing and tuning (below)
 - [ ] Deck editor (edit single cards), per-deck answer language, FSRS
 
+### What has been tested without a phone
+
+Using `Scripts/speech-harness.sh`, which runs the app's real transcriber, command parser, graders and VAD on audio files on a Mac:
+
+| Test | Result |
+|---|---|
+| Commands and answers, 4 synthetic voices (US, UK, AU, IE), 164 clips | **160 / 164** correct (from 121/152 before tuning) |
+| Same clips with pink background noise | **34 / 35** |
+| Spanish deck, recognized in es-MX (English and Spanish voices) | **25 / 27**; English commands still work |
+| VAD: quiet room | speech start detected ~140 ms after onset, end ~0.5–0.7 s after |
+| VAD: app's own voice as residual echo 25 dB down | no false barge-in |
+| VAD: user talks over that echo | barge-in detected in 180 ms |
+| VAD: echo only 12 dB down (weak echo cancellation) | **false barge-in**: depends on the real iPhone's AEC |
+
+What testing changed:
+- **Recognizer:** switched to `DictationTranscriber` (short-form) plus contextual strings (deck answers and command phrases). The general `SpeechTranscriber` ignores contextual strings.
+- **Engine restart:** the audio engine now restarts after configuration changes. Enabling voice processing or a route change stops it, and the session went silent.
+- **Audio-thread crash:** the mic tap is built outside the main actor. Swift 6 trapped when iOS called it on the audio thread.
+- **Speech deadline:** a stalled playback can no longer hang the session.
+
+The remaining misses are mostly a UK voice heard by the US-English model ("loop" heard as "blue", "pause" as "cause"). Longer phrasings like "loop this" and "pause it" work for every voice.
+
 ### Device test checklist
 1. **Hold to talk:** hold, say the answer, let go. You should hear a correct or wrong chime and feedback.
 2. **Always listening:** answer while the question is still being read. The app's voice should cut off immediately.

@@ -45,6 +45,7 @@
 		D11C66CE5D6C95629A1FFE70 /* VoiceActivityDetector.swift in Sources */ = {isa = PBXBuildFile; fileRef = 13A0AE6D7065A52940C1D54B /* VoiceActivityDetector.swift */; };
 		D143723B68BDDB5D31F4898C /* VoiceCommand.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C856CB0595A9E1D777377FA /* VoiceCommand.swift */; };
 		D14EF8C1D9BF34C9F3BA4E3D /* SpeechAnalyzerTranscriber.swift in Sources */ = {isa = PBXBuildFile; fileRef = 02F38A6EB5BFC8F1B91F2EAA /* SpeechAnalyzerTranscriber.swift */; };
+		D5EE871A816FAAC040710AF3 /* ScreenTourTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5B92265E9F6A13734AE49F35 /* ScreenTourTests.swift */; };
 		D680EC852269030965174C45 /* AnswerGrader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 54F450D254A9B9463ECD52E5 /* AnswerGrader.swift */; };
 		E4376376900216B4C02A17AE /* PocketModeController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F5426A3776EC6C868970738 /* PocketModeController.swift */; };
 		EC130972862CCD661B413925 /* CommandParserTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 66E2FDE90643B5B80A41F02F /* CommandParserTests.swift */; };
@@ -57,6 +58,13 @@
 
 /* Begin PBXContainerItemProxy section */
 		47E5344EB8D57F1F8BC93E60 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 05CAC6DB48765DCC95D7DADF /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = E61B5B5DA9865197DADAAB43;
+			remoteInfo = EarCards;
+		};
+		4B601AA38694CBCC40CCA4AF /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 05CAC6DB48765DCC95D7DADF /* Project object */;
 			proxyType = 1;
@@ -84,6 +92,7 @@
 		567E1F4F31785AA53B6C4826 /* LegacySFTranscriber.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LegacySFTranscriber.swift; sourceTree = "<group>"; };
 		5778D45ECB65F0132E92BEF1 /* AudioSessionManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioSessionManager.swift; sourceTree = "<group>"; };
 		58B4755FC278F3FDF7D42B7E /* PushToTalkInput.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PushToTalkInput.swift; sourceTree = "<group>"; };
+		5B92265E9F6A13734AE49F35 /* ScreenTourTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenTourTests.swift; sourceTree = "<group>"; };
 		5DFCFA6BE90CCA2C554C1F51 /* FuzzyGrader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FuzzyGrader.swift; sourceTree = "<group>"; };
 		5E66B502B35269E69BA5BE02 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
 		64EA6B0E4B2414F18DF8EE8F /* CommandParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CommandParser.swift; sourceTree = "<group>"; };
@@ -115,6 +124,7 @@
 		D9258191CABC65729FB4A54F /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		E4C201762101812F8B6F98D0 /* EmbeddingGrader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmbeddingGrader.swift; sourceTree = "<group>"; };
 		E57B3D5E95E25E8346949586 /* GraderChain.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GraderChain.swift; sourceTree = "<group>"; };
+		EAE42C11EC59C57A33690ADA /* EarCardsUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = EarCardsUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		ED329F27C5427943463781EC /* DeckListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeckListView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -263,11 +273,20 @@
 			path = SRS;
 			sourceTree = "<group>";
 		};
+		86FBCB0D3057B13E429D8273 /* EarCardsUITests */ = {
+			isa = PBXGroup;
+			children = (
+				5B92265E9F6A13734AE49F35 /* ScreenTourTests.swift */,
+			);
+			path = EarCardsUITests;
+			sourceTree = "<group>";
+		};
 		8908987204EAE1CED1E1F825 = {
 			isa = PBXGroup;
 			children = (
 				0922CD51D8A9D5B38E0CF861 /* EarCards */,
 				47B850844AE2C9CBEE36924F /* EarCardsTests */,
+				86FBCB0D3057B13E429D8273 /* EarCardsUITests */,
 				A3E279751CB342CCC794CF1B /* Products */,
 			);
 			sourceTree = "<group>";
@@ -277,6 +296,7 @@
 			children = (
 				8A1A330F18606BAF11471890 /* EarCards.app */,
 				44FBAF701F2BB7B849B7DCC7 /* EarCardsTests.xctest */,
+				EAE42C11EC59C57A33690ADA /* EarCardsUITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -346,6 +366,24 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		42BF8B4310E5D3E126CA8121 /* EarCardsUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 76183137ED3EC47063763257 /* Build configuration list for PBXNativeTarget "EarCardsUITests" */;
+			buildPhases = (
+				52BC947BE1C63C2983B77628 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				633CC8A7423AB60421D807AB /* PBXTargetDependency */,
+			);
+			name = EarCardsUITests;
+			packageProductDependencies = (
+			);
+			productName = EarCardsUITests;
+			productReference = EAE42C11EC59C57A33690ADA /* EarCardsUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
 		A4C84B3ABBBA3ED369F61818 /* EarCardsTests */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 547C06B4B7AD967AAEEDDBBC /* Build configuration list for PBXNativeTarget "EarCardsTests" */;
@@ -391,6 +429,10 @@
 				BuildIndependentTargetsInParallel = YES;
 				LastUpgradeCheck = 1600;
 				TargetAttributes = {
+					42BF8B4310E5D3E126CA8121 = {
+						DevelopmentTeam = "";
+						TestTargetID = E61B5B5DA9865197DADAAB43;
+					};
 					A4C84B3ABBBA3ED369F61818 = {
 						DevelopmentTeam = "";
 					};
@@ -415,6 +457,7 @@
 			targets = (
 				E61B5B5DA9865197DADAAB43 /* EarCards */,
 				A4C84B3ABBBA3ED369F61818 /* EarCardsTests */,
+				42BF8B4310E5D3E126CA8121 /* EarCardsUITests */,
 			);
 		};
 /* End PBXProject section */
@@ -479,6 +522,14 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		52BC947BE1C63C2983B77628 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D5EE871A816FAAC040710AF3 /* ScreenTourTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		EC145BA9FC0FAF0FE2E7BB98 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -493,6 +544,11 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
+		633CC8A7423AB60421D807AB /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = E61B5B5DA9865197DADAAB43 /* EarCards */;
+			targetProxy = 4B601AA38694CBCC40CCA4AF /* PBXContainerItemProxy */;
+		};
 		733FC3A13420C571ACA2187A /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			target = E61B5B5DA9865197DADAAB43 /* EarCards */;
@@ -626,6 +682,23 @@
 			};
 			name = Debug;
 		};
+		A3930EFF21635F0C4C257010 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.chostudio.earcards.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = EarCards;
+			};
+			name = Debug;
+		};
 		A6311E4553DBF0C56FBD687A /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -693,6 +766,23 @@
 			};
 			name = Debug;
 		};
+		D5E7E873B5077BE8ABEE7838 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.chostudio.earcards.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = EarCards;
+			};
+			name = Release;
+		};
 		F00F73EEC47241DC27A4551F /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -718,6 +808,15 @@
 			buildConfigurations = (
 				291A567727A4517103B4D250 /* Debug */,
 				F00F73EEC47241DC27A4551F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		76183137ED3EC47063763257 /* Build configuration list for PBXNativeTarget "EarCardsUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A3930EFF21635F0C4C257010 /* Debug */,
+				D5E7E873B5077BE8ABEE7838 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;

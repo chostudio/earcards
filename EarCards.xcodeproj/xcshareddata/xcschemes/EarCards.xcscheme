@@ -36,6 +36,20 @@
                ReferencedContainer = "container:EarCards.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
+         <BuildActionEntry
+            buildForTesting = "YES"
+            buildForRunning = "NO"
+            buildForProfiling = "NO"
+            buildForArchiving = "NO"
+            buildForAnalyzing = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "42BF8B4310E5D3E126CA8121"
+               BuildableName = "EarCardsUITests.xctest"
+               BlueprintName = "EarCardsUITests"
+               ReferencedContainer = "container:EarCards.xcodeproj">
+            </BuildableReference>
+         </BuildActionEntry>
       </BuildActionEntries>
    </BuildAction>
    <TestAction
@@ -62,6 +76,17 @@
                BlueprintIdentifier = "A4C84B3ABBBA3ED369F61818"
                BuildableName = "EarCardsTests.xctest"
                BlueprintName = "EarCardsTests"
+               ReferencedContainer = "container:EarCards.xcodeproj">
+            </BuildableReference>
+         </TestableReference>
+         <TestableReference
+            skipped = "NO"
+            parallelizable = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "42BF8B4310E5D3E126CA8121"
+               BuildableName = "EarCardsUITests.xctest"
+               BlueprintName = "EarCardsUITests"
                ReferencedContainer = "container:EarCards.xcodeproj">
             </BuildableReference>
          </TestableReference>

@@ -39,8 +39,13 @@ final class Speaker {
 
         let node = hub.speechNode
         let converter = converter
+        hub.ensureRunning()
         if !node.isPlaying { node.play() }
+        sessionLog.debug("speak: engine running \(self.hub.engine.isRunning), node playing \(node.isPlaying)")
+        let scheduled = FrameCounter()
+        let started = Date()
 
+        sessionLog.debug("speak: \(text, privacy: .public)")
         await withTaskCancellationHandler {
             await withCheckedContinuation { (continuation: CheckedContinuation<Void, Never>) in
                 finish = continuation
@@ -52,9 +57,18 @@ final class Speaker {
                                             completionCallbackType: .dataPlayedBack) { _ in
                             Task { @MainActor in self?.complete(generation: myGeneration) }
                         }
+                        // Safety net: if playback stalls (route change, engine stopped by the
+                        // system), don't hang the session; finish after the audio's length.
+                        let deadline = scheduled.seconds + 1.5 - Date().timeIntervalSince(started)
+                        Task { @MainActor in
+                            try? await Task.sleep(for: .seconds(max(deadline, 0.5)))
+                            if self?.generation == myGeneration { sessionLog.error("speak: playback stalled, timed out") }
+                            self?.complete(generation: myGeneration)
+                        }
                         return
                     }
                     if let converted = converter.convert(pcm) {
+                        scheduled.add(converted.frameLength, rate: converted.format.sampleRate)
                         node.scheduleBuffer(converted, completionHandler: nil)
                     }
                 }
@@ -77,6 +91,7 @@ final class Speaker {
 
     private func complete(generation finishedGeneration: Int) {
         guard finishedGeneration == generation else { return }
+        sessionLog.debug("speak: finished")
         isSpeaking = false
         let pending = finish
         finish = nil
@@ -98,4 +113,12 @@ final class Speaker {
         let best = sameLanguage.max { $0.quality.rawValue < $1.quality.rawValue }
         return best ?? AVSpeechSynthesisVoice(language: language)
     }
+}
+
+/// Seconds of audio scheduled so far, updated from the synthesizer's callback thread.
+private final class FrameCounter: @unchecked Sendable {
+    private let lock = NSLock()
+    private var total: Double = 0
+    func add(_ frames: AVAudioFrameCount, rate: Double) { lock.withLock { total += Double(frames) / rate } }
+    var seconds: Double { lock.withLock { total } }
 }

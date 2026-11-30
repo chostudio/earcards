@@ -1,0 +1,49 @@
+import XCTest
+
+/// Walks through every screen and saves a screenshot of each, for visual review.
+/// Set TEST_RUNNER_SCREENSHOT_DIR to choose where the PNGs go.
+final class ScreenTourTests: XCTestCase {
+    private var dir: String { ProcessInfo.processInfo.environment["SCREENSHOT_DIR"] ?? NSTemporaryDirectory() }
+
+    private func snap(_ name: String) {
+        let png = XCUIScreen.main.screenshot().pngRepresentation
+        try? png.write(to: URL(fileURLWithPath: dir).appendingPathComponent("earcards-\(name).png"))
+        let attachment = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        attachment.name = name
+        attachment.lifetime = .keepAlways
+        add(attachment)
+    }
+
+    @MainActor
+    func testTour() throws {
+        let app = XCUIApplication()
+        app.launch()
+        XCTAssertTrue(app.buttons["startReview"].waitForExistence(timeout: 10))
+        sleep(1)
+        snap("1-home")
+
+        app.buttons["decks"].tap()
+        sleep(1)
+        snap("2-decks")
+        app.staticTexts["Biology Basics"].firstMatch.tap()
+        sleep(1)
+        snap("3-deck-detail")
+        app.navigationBars.buttons.firstMatch.tap()
+        app.buttons["Import"].tap()
+        sleep(1)
+        snap("4-import")
+        app.buttons["Cancel"].tap()
+        app.navigationBars.buttons.firstMatch.tap()
+
+        app.buttons["settings"].tap()
+        sleep(1)
+        snap("5-settings")
+        app.navigationBars.buttons.firstMatch.tap()
+
+        app.buttons["startReview"].tap()
+        sleep(6)
+        snap("6-session")
+        sleep(12)
+        snap("7-session-later")
+    }
+}

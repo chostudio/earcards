@@ -1,5 +1,8 @@
 import Foundation
 import SwiftData
+import os
+
+let sessionLog = Logger(subsystem: "com.chostudio.earcards", category: "session")
 
 /// Drives one review session: owns the state machine and connects audio, speech, input,
 /// commands, grading and scheduling.
@@ -19,6 +22,8 @@ final class SessionCoordinator {
     private(set) var correctCount = 0
     private(set) var reviewedCount = 0
     private(set) var errorMessage: String?
+    /// What the session is doing while it starts up (shown under "Starting").
+    private(set) var startupDetail = ""
     var remaining: Int { queue.remaining }
 
     /// Non-nil in hold-to-talk mode, so the session screen can forward touches.
@@ -63,6 +68,8 @@ final class SessionCoordinator {
         cards = Dictionary(available.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
         queue = ReviewQueue.build(from: available.map { QueueEntry(id: $0.id, srs: $0.srs) })
 
+        sessionLog.info("start: requesting microphone")
+        startupDetail = "Asking for the microphone…"
         guard await audioSession.requestMicrophonePermission() else {
             fail("EarCards needs the microphone to hear your answers. Turn it on in Settings.")
             return
@@ -75,12 +82,15 @@ final class SessionCoordinator {
             return
         }
 
+        sessionLog.info("start: audio running")
+        startupDetail = "Loading speech recognition…"
         let language = available.first?.deck?.recognitionLanguage ?? "en-US"
         guard let transcriber = await transcriber(for: language) else {
             fail("Speech recognition is not available. Check Settings, Privacy, Speech Recognition.")
             return
         }
 
+        sessionLog.info("start: transcriber ready")
         let input: any InputController
         switch settings.inputMode {
         case .pushToTalk:
@@ -101,6 +111,7 @@ final class SessionCoordinator {
             return
         }
 
+        sessionLog.info("start: input active")
         if settings.pocketModeEnabled { pocket.enable() }
         remote.onCommand = { [weak self] command in Task { await self?.handle(command) } }
         remote.activate()
@@ -113,6 +124,8 @@ final class SessionCoordinator {
             return
         }
         let count = queue.remaining
+        sessionLog.info("start: speaking intro, \(count) cards")
+        startupDetail = ""
         flow = Task {
             await say("\(count) \(count == 1 ? "card" : "cards"). Say next, back, replay, or stop at any time.")
             guard !Task.isCancelled else { return }
@@ -161,7 +174,12 @@ final class SessionCoordinator {
     private func transcriber(for language: String) async -> (any Transcriber)? {
         if let existing = transcribers[language] { return existing }
         let made = await TranscriberFactory.make(locale: Locale(identifier: language))
-        do { try await made.prepare() } catch { return nil }
+        sessionLog.info("transcriber \(String(describing: type(of: made))) for \(language): preparing")
+        do { try await made.prepare() } catch {
+            sessionLog.error("transcriber prepare failed: \(error.localizedDescription)")
+            return nil
+        }
+        sessionLog.info("transcriber prepared")
         transcribers[language] = made
         return made
     }
@@ -418,6 +436,7 @@ final class SessionCoordinator {
     }
 
     private func fail(_ message: String) {
+        sessionLog.error("fail: \(message)")
         errorMessage = message
         state = .finished
         Task { await teardown() }

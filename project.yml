@@ -43,12 +43,25 @@ targets:
       base:
         GENERATE_INFOPLIST_FILE: YES
         PRODUCT_BUNDLE_IDENTIFIER: com.chostudio.earcards.tests
+  EarCardsUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: EarCardsUITests
+    dependencies:
+      - target: EarCards
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: com.chostudio.earcards.uitests
 schemes:
   EarCards:
     build:
       targets:
         EarCards: all
         EarCardsTests: [test]
+        EarCardsUITests: [test]
     test:
       targets:
         - EarCardsTests
+        - EarCardsUITests

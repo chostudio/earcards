@@ -48,7 +48,7 @@ struct SessionView: View {
                 .font(.system(size: 52, weight: .heavy, design: .rounded))
                 .foregroundStyle(color(coordinator))
 
-            Text(coordinator.errorMessage ?? coordinator.currentPrompt)
+            Text(coordinator.errorMessage ?? (coordinator.currentPrompt.isEmpty ? coordinator.startupDetail : coordinator.currentPrompt))
                 .font(.system(size: 30, weight: .semibold))
                 .foregroundStyle(.white)
                 .multilineTextAlignment(.center)

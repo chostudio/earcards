@@ -19,6 +19,7 @@ struct HomeView: View {
                     VStack(spacing: 12) {
                         Image(systemName: "headphones")
                             .font(.system(size: 56, weight: .semibold))
+                            .accessibilityHidden(true)
                         Text("Start Review")
                             .font(.largeTitle.bold())
                         Text("\(cards.count) cards")
@@ -28,7 +29,10 @@ struct HomeView: View {
                 }
                 .buttonStyle(.borderedProminent)
                 .buttonBorderShape(.roundedRectangle(radius: 32))
+                .accessibilityLabel("Start Review")
+                .accessibilityValue("\(cards.count) cards")
                 .accessibilityHint("Starts a hands-free review. You can put your phone in your pocket.")
+                .accessibilityIdentifier("startReview")
 
                 NavigationLink { DeckListView() } label: {
                     Label("Decks (\(decks.count))", systemImage: "rectangle.stack")
@@ -36,6 +40,7 @@ struct HomeView: View {
                         .frame(maxWidth: .infinity, minHeight: 64)
                 }
                 .buttonStyle(.bordered)
+                .accessibilityIdentifier("decks")
 
                 NavigationLink { SettingsView() } label: {
                     Label("Settings", systemImage: "gearshape")
@@ -43,6 +48,7 @@ struct HomeView: View {
                         .frame(maxWidth: .infinity, minHeight: 64)
                 }
                 .buttonStyle(.bordered)
+                .accessibilityIdentifier("settings")
             }
             .padding()
             .navigationTitle("EarCards")
