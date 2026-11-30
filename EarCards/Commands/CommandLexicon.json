@@ -12,5 +12,6 @@
   "pause": ["pause", "pause it", "pause session", "hold on", "wait", "paws"],
   "resume": ["resume", "continue", "keep going", "unpause", "go on"],
   "stop": ["stop", "end session", "i'm done", "im done", "quit", "stop session", "that's enough"],
-  "remaining": ["how many left", "how many are left", "how many cards left", "how many more", "how many to go"]
+  "remaining": ["how many left", "how many are left", "how many cards left", "how many more", "how many to go"],
+  "help": ["help", "what can i say", "commands", "list commands", "what are the commands", "help me"]
 }

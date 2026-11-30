@@ -17,6 +17,7 @@
 		21D8547128A15C8C49FB6ED1 /* SessionState.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD9F8FC7FABD0FE5E0D2A283 /* SessionState.swift */; };
 		24AEA5987B312AD288FDCD23 /* AudioSessionManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5778D45ECB65F0132E92BEF1 /* AudioSessionManager.swift */; };
 		2922619E6DE602B0E0AB36BD /* TextNormalizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = C49B77498254BC0AD962A842 /* TextNormalizer.swift */; };
+		299C9C95D7E8D47C68B304EE /* world-capitals.json in Resources */ = {isa = PBXBuildFile; fileRef = AB7F0AC9B054DD07CC3E88C1 /* world-capitals.json */; };
 		34AFE4319311D117CEB5CB52 /* StartReviewIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 450B7099CAE0165E59914AD0 /* StartReviewIntent.swift */; };
 		3684FC805008C540048F29F0 /* AudioEngineHub.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9ADE75707CB682A18A1F88CD /* AudioEngineHub.swift */; };
 		3BA85318CB8D6849D12D8815 /* Speaker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D14FF9EB01E44685CF75F83 /* Speaker.swift */; };
@@ -38,8 +39,10 @@
 		8A17C5F483C3B9D781EEC059 /* Earcons.swift in Sources */ = {isa = PBXBuildFile; fileRef = 768E7536DCE3AB8E55426A8E /* Earcons.swift */; };
 		8D755FE14D60FC1BEFE19264 /* DeckListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED329F27C5427943463781EC /* DeckListView.swift */; };
 		8E10A7D0365C85A2B311BF42 /* PushToTalkInput.swift in Sources */ = {isa = PBXBuildFile; fileRef = 58B4755FC278F3FDF7D42B7E /* PushToTalkInput.swift */; };
+		90CF4958FFDBBB1FB1FDC25D /* WelcomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1CE77CFD3176FDE90BA2A0F8 /* WelcomeView.swift */; };
 		97982A4D5F7F9F5A270D4134 /* EditDistance.swift in Sources */ = {isa = PBXBuildFile; fileRef = D33BF32E4D00DD1907699E8F /* EditDistance.swift */; };
 		9A6CBEEF0007AE64CF007A8C /* EmbeddingGrader.swift in Sources */ = {isa = PBXBuildFile; fileRef = E4C201762101812F8B6F98D0 /* EmbeddingGrader.swift */; };
+		A8D06EE62184AA32824AD0A6 /* HowToUse.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20C5DE9C6EC9A6C031A18A82 /* HowToUse.swift */; };
 		C3E5A8E1D1F463B15023967E /* SM2Scheduler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D7BFC346541A0D9914DAFC7 /* SM2Scheduler.swift */; };
 		C6C54178F2B7C19C567BD0A8 /* RemoteCommandController.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA80718C2EFDF8B3DED88873 /* RemoteCommandController.swift */; };
 		D11C66CE5D6C95629A1FFE70 /* VoiceActivityDetector.swift in Sources */ = {isa = PBXBuildFile; fileRef = 13A0AE6D7065A52940C1D54B /* VoiceActivityDetector.swift */; };
@@ -79,6 +82,8 @@
 		0377700ED74BC341589380FE /* GraderChainTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GraderChainTests.swift; sourceTree = "<group>"; };
 		0EA9DED8281DE5747FC881A4 /* biology-basics.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "biology-basics.json"; sourceTree = "<group>"; };
 		13A0AE6D7065A52940C1D54B /* VoiceActivityDetector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceActivityDetector.swift; sourceTree = "<group>"; };
+		1CE77CFD3176FDE90BA2A0F8 /* WelcomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WelcomeView.swift; sourceTree = "<group>"; };
+		20C5DE9C6EC9A6C031A18A82 /* HowToUse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HowToUse.swift; sourceTree = "<group>"; };
 		3040466E60813C4839DFCD71 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		33BFD9F44DFEE338A45821B7 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		3C856CB0595A9E1D777377FA /* VoiceCommand.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceCommand.swift; sourceTree = "<group>"; };
@@ -107,6 +112,7 @@
 		931061036AA6E5D5013276C4 /* Transcriber.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Transcriber.swift; sourceTree = "<group>"; };
 		9ADE75707CB682A18A1F88CD /* AudioEngineHub.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioEngineHub.swift; sourceTree = "<group>"; };
 		A76A7A64353263A93BB480CE /* spanish-greetings.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "spanish-greetings.json"; sourceTree = "<group>"; };
+		AB7F0AC9B054DD07CC3E88C1 /* world-capitals.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "world-capitals.json"; sourceTree = "<group>"; };
 		AEEBD8069975C6D66D6B7F0C /* PhoneticGrader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneticGrader.swift; sourceTree = "<group>"; };
 		B09C65BE2420C9FB34F212B4 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
 		B2EC99333C244B974AF993E1 /* .gitkeep */ = {isa = PBXFileReference; path = .gitkeep; sourceTree = "<group>"; };
@@ -173,6 +179,7 @@
 			children = (
 				0EA9DED8281DE5747FC881A4 /* biology-basics.json */,
 				A76A7A64353263A93BB480CE /* spanish-greetings.json */,
+				AB7F0AC9B054DD07CC3E88C1 /* world-capitals.json */,
 			);
 			path = SampleDecks;
 			sourceTree = "<group>";
@@ -194,6 +201,15 @@
 				B2EC99333C244B974AF993E1 /* .gitkeep */,
 			);
 			path = Earcons;
+			sourceTree = "<group>";
+		};
+		4450C922387DE8B054524F55 /* Welcome */ = {
+			isa = PBXGroup;
+			children = (
+				20C5DE9C6EC9A6C031A18A82 /* HowToUse.swift */,
+				1CE77CFD3176FDE90BA2A0F8 /* WelcomeView.swift */,
+			);
+			path = Welcome;
 			sourceTree = "<group>";
 		};
 		47B850844AE2C9CBEE36924F /* EarCardsTests */ = {
@@ -359,6 +375,7 @@
 				57B32FAD4A05788CB2FE67C2 /* Home */,
 				A72906931DC105885832472B /* Session */,
 				D481B3D09B0FD9AF810FACD0 /* Settings */,
+				4450C922387DE8B054524F55 /* Welcome */,
 			);
 			path = Features;
 			sourceTree = "<group>";
@@ -471,6 +488,7 @@
 				FBBB0CAD1C180E81ED472EF0 /* CommandLexicon.json in Resources */,
 				0A3BD2A0F47D4B8D1FE8F14F /* biology-basics.json in Resources */,
 				F6EDFC9E5692B2DA0DF60376 /* spanish-greetings.json in Resources */,
+				299C9C95D7E8D47C68B304EE /* world-capitals.json in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -498,6 +516,7 @@
 				06ADD70F3C90928577EC1929 /* FuzzyGrader.swift in Sources */,
 				ED32F75902AE905D391F989D /* GraderChain.swift in Sources */,
 				7ABCBC1350E5595F6E99EA67 /* HomeView.swift in Sources */,
+				A8D06EE62184AA32824AD0A6 /* HowToUse.swift in Sources */,
 				3E500FC1CA868BF886E573C6 /* InputController.swift in Sources */,
 				68B782405B509FFD195539A6 /* LegacySFTranscriber.swift in Sources */,
 				18DD790C3845C9F66E7B09E1 /* Metaphone.swift in Sources */,
@@ -519,6 +538,7 @@
 				7E948C6451D9DDEA59C4D60D /* Transcriber.swift in Sources */,
 				D11C66CE5D6C95629A1FFE70 /* VoiceActivityDetector.swift in Sources */,
 				D143723B68BDDB5D31F4898C /* VoiceCommand.swift in Sources */,
+				90CF4958FFDBBB1FB1FDC25D /* WelcomeView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

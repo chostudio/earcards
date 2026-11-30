@@ -326,6 +326,8 @@ final class SessionCoordinator {
         case .remaining:
             let count = queue.remaining
             aside("\(count) \(count == 1 ? "card" : "cards") left.", resume: before)
+        case .help:
+            aside(HowToUse.spokenCommandList, resume: before)
         }
     }
 

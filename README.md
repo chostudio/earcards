@@ -173,7 +173,7 @@ SM-2 on each card's `SRSState` (ease, interval, repetitions, due date). Due card
 
 ## Swift Student Challenge notes
 
-- Judges run the app cold and briefly, so two **sample decks** ship in `Resources/SampleDecks/`, and the first launch can start a review in one tap.
+- Judges run the app cold and briefly, so three **sample decks** (Biology Basics, Spanish Greetings, World Capitals) ship in `Resources/SampleDecks/`, and the first launch can start a review in one tap. The first launch also opens a **welcome screen** that explains the review loop and lists every voice command; it reads itself aloud unless VoiceOver is on, and reopens from the ? button. Saying "help" in a review speaks the command list.
 - No network use anywhere. Speech recognition and Foundation Models are both on-device.
 - Accessibility is the product: every control has a VoiceOver label, the visual UI uses huge high-contrast text, and earcons mark listening, correct and wrong.
 

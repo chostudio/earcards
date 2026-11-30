@@ -54,14 +54,21 @@ struct DeckImporter {
         return deck
     }
 
-    /// Loads every bundled sample deck (JSON files that decode as decks) on first launch.
+    /// Loads each bundled sample deck (JSON files that decode as decks) once. Decks added in a
+    /// later version still arrive on existing installs; a sample the user deleted stays deleted.
     @MainActor
-    func loadSamples(into context: ModelContext, bundle: Bundle = .main) {
+    func loadSamples(into context: ModelContext, bundle: Bundle = .main, defaults: UserDefaults = .standard) {
+        let key = "loadedSampleDecks"
+        var loaded = Set(defaults.stringArray(forKey: key) ?? [])
+        let existing = Set((try? context.fetch(FetchDescriptor<Deck>()))?.map(\.name) ?? [])
         let urls = bundle.urls(forResourcesWithExtension: "json", subdirectory: nil) ?? []
         for url in urls.sorted(by: { $0.lastPathComponent < $1.lastPathComponent }) {
             guard let data = try? Data(contentsOf: url), let file = try? decodeSample(data) else { continue }
-            insert(file, into: context)
+            guard !loaded.contains(file.name) else { continue }
+            if !existing.contains(file.name) { insert(file, into: context) }
+            loaded.insert(file.name)
         }
+        defaults.set(Array(loaded).sorted(), forKey: key)
     }
 
     private static func unquote(_ field: String) -> String {

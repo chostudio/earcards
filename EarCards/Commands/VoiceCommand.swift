@@ -16,4 +16,5 @@ enum VoiceCommand: String, CaseIterable, Codable, Sendable {
     case resume
     case stop
     case remaining
+    case help
 }

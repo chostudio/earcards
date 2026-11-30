@@ -17,7 +17,14 @@ final class ScreenTourTests: XCTestCase {
     @MainActor
     func testTour() throws {
         let app = XCUIApplication()
+        app.launchArguments = ["-hasSeenWelcome", "NO"]
         app.launch()
+        XCTAssertTrue(app.buttons["getStarted"].waitForExistence(timeout: 10))
+        sleep(1)
+        snap("0-welcome")
+        app.swipeUp()
+        snap("0-welcome-commands")
+        app.buttons["getStarted"].tap()
         XCTAssertTrue(app.buttons["startReview"].waitForExistence(timeout: 10))
         sleep(1)
         snap("1-home")

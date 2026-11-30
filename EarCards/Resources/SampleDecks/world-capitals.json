@@ -1,0 +1,16 @@
+{
+  "name": "World Capitals",
+  "language": "en-US",
+  "cards": [
+    { "front": "What is the capital of France?", "back": "Paris" },
+    { "front": "What is the capital of Japan?", "back": "Tokyo" },
+    { "front": "What is the capital of Canada?", "back": "Ottawa" },
+    { "front": "What is the capital of Australia?", "back": "Canberra" },
+    { "front": "What is the capital of Italy?", "back": "Rome" },
+    { "front": "What is the capital of Egypt?", "back": "Cairo" },
+    { "front": "What is the capital of Brazil?", "back": "Brasília", "alternates": ["Brasilia"] },
+    { "front": "What is the capital of Germany?", "back": "Berlin" },
+    { "front": "What is the capital of Kenya?", "back": "Nairobi" },
+    { "front": "What is the capital of South Korea?", "back": "Seoul", "alternates": ["Soul"] }
+  ]
+}

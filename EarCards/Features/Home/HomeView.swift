@@ -8,6 +8,8 @@ struct HomeView: View {
     @Environment(\.modelContext) private var modelContext
     @Query private var decks: [Deck]
     @Query private var cards: [Card]
+    @AppStorage("hasSeenWelcome") private var hasSeenWelcome = false
+    @State private var showWelcome = false
 
     var body: some View {
         @Bindable var appState = appState
@@ -52,9 +54,21 @@ struct HomeView: View {
             }
             .padding()
             .navigationTitle("EarCards")
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button { showWelcome = true } label: {
+                        Label("How to use", systemImage: "questionmark.circle")
+                    }
+                    .accessibilityIdentifier("howToUse")
+                }
+            }
+            .sheet(isPresented: $showWelcome, onDismiss: { hasSeenWelcome = true }) { WelcomeView() }
             .fullScreenCover(isPresented: $appState.isSessionActive) { SessionView(cards: cards) }
             .task {
-                if decks.isEmpty { DeckImporter().loadSamples(into: modelContext) }
+                DeckImporter().loadSamples(into: modelContext)
+                if !hasSeenWelcome && !ProcessInfo.processInfo.arguments.contains("-skipWelcome") {
+                    showWelcome = true
+                }
             }
         }
     }
