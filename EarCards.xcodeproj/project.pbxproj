@@ -7,11 +7,13 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		0140039D0A734EC817618725 /* ReviewQueueTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD230F49191A0602122879EE /* ReviewQueueTests.swift */; };
 		037A6D15AE6D3154D408551F /* BufferConverter.swift in Sources */ = {isa = PBXBuildFile; fileRef = C769EAF59C1B3592BDC99FC6 /* BufferConverter.swift */; };
 		06ADD70F3C90928577EC1929 /* FuzzyGrader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5DFCFA6BE90CCA2C554C1F51 /* FuzzyGrader.swift */; };
 		0908E15114635F365C703F0B /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9258191CABC65729FB4A54F /* SettingsView.swift */; };
 		0A3BD2A0F47D4B8D1FE8F14F /* biology-basics.json in Resources */ = {isa = PBXBuildFile; fileRef = 0EA9DED8281DE5747FC881A4 /* biology-basics.json */; };
 		188B76DAE6DDA543EE0F2815 /* SM2SchedulerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B40DB7649CE882445B185545 /* SM2SchedulerTests.swift */; };
+		18DD790C3845C9F66E7B09E1 /* Metaphone.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4EF7DF97D275F09FEE32B021 /* Metaphone.swift */; };
 		21D8547128A15C8C49FB6ED1 /* SessionState.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD9F8FC7FABD0FE5E0D2A283 /* SessionState.swift */; };
 		24AEA5987B312AD288FDCD23 /* AudioSessionManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5778D45ECB65F0132E92BEF1 /* AudioSessionManager.swift */; };
 		2922619E6DE602B0E0AB36BD /* TextNormalizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = C49B77498254BC0AD962A842 /* TextNormalizer.swift */; };
@@ -36,6 +38,7 @@
 		8A17C5F483C3B9D781EEC059 /* Earcons.swift in Sources */ = {isa = PBXBuildFile; fileRef = 768E7536DCE3AB8E55426A8E /* Earcons.swift */; };
 		8D755FE14D60FC1BEFE19264 /* DeckListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED329F27C5427943463781EC /* DeckListView.swift */; };
 		8E10A7D0365C85A2B311BF42 /* PushToTalkInput.swift in Sources */ = {isa = PBXBuildFile; fileRef = 58B4755FC278F3FDF7D42B7E /* PushToTalkInput.swift */; };
+		97982A4D5F7F9F5A270D4134 /* EditDistance.swift in Sources */ = {isa = PBXBuildFile; fileRef = D33BF32E4D00DD1907699E8F /* EditDistance.swift */; };
 		9A6CBEEF0007AE64CF007A8C /* EmbeddingGrader.swift in Sources */ = {isa = PBXBuildFile; fileRef = E4C201762101812F8B6F98D0 /* EmbeddingGrader.swift */; };
 		C3E5A8E1D1F463B15023967E /* SM2Scheduler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D7BFC346541A0D9914DAFC7 /* SM2Scheduler.swift */; };
 		C6C54178F2B7C19C567BD0A8 /* RemoteCommandController.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA80718C2EFDF8B3DED88873 /* RemoteCommandController.swift */; };
@@ -75,6 +78,7 @@
 		450B7099CAE0165E59914AD0 /* StartReviewIntent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StartReviewIntent.swift; sourceTree = "<group>"; };
 		4B2648423E71EF9FA964B3DE /* SessionCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionCoordinator.swift; sourceTree = "<group>"; };
 		4D14FF9EB01E44685CF75F83 /* Speaker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Speaker.swift; sourceTree = "<group>"; };
+		4EF7DF97D275F09FEE32B021 /* Metaphone.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Metaphone.swift; sourceTree = "<group>"; };
 		4F4189CE2C67FF7E5349A389 /* AppState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppState.swift; sourceTree = "<group>"; };
 		54F450D254A9B9463ECD52E5 /* AnswerGrader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnswerGrader.swift; sourceTree = "<group>"; };
 		567E1F4F31785AA53B6C4826 /* LegacySFTranscriber.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LegacySFTranscriber.swift; sourceTree = "<group>"; };
@@ -100,11 +104,13 @@
 		B35F4CCA19E8B41B5AD1BDC8 /* DeckImporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeckImporter.swift; sourceTree = "<group>"; };
 		B40DB7649CE882445B185545 /* SM2SchedulerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SM2SchedulerTests.swift; sourceTree = "<group>"; };
 		BB5252A221DA6BC31AD58EA4 /* CommandLexicon.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = CommandLexicon.json; sourceTree = "<group>"; };
+		BD230F49191A0602122879EE /* ReviewQueueTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReviewQueueTests.swift; sourceTree = "<group>"; };
 		C49B77498254BC0AD962A842 /* TextNormalizer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextNormalizer.swift; sourceTree = "<group>"; };
 		C68C614DD8753C61AD85C779 /* EarCardsApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EarCardsApp.swift; sourceTree = "<group>"; };
 		C769EAF59C1B3592BDC99FC6 /* BufferConverter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BufferConverter.swift; sourceTree = "<group>"; };
 		CA80718C2EFDF8B3DED88873 /* RemoteCommandController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoteCommandController.swift; sourceTree = "<group>"; };
 		CD9F8FC7FABD0FE5E0D2A283 /* SessionState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionState.swift; sourceTree = "<group>"; };
+		D33BF32E4D00DD1907699E8F /* EditDistance.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditDistance.swift; sourceTree = "<group>"; };
 		D8B8B46EAB432FE92845B9A9 /* FoundationModelGrader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FoundationModelGrader.swift; sourceTree = "<group>"; };
 		D9258191CABC65729FB4A54F /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		E4C201762101812F8B6F98D0 /* EmbeddingGrader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmbeddingGrader.swift; sourceTree = "<group>"; };
@@ -185,6 +191,7 @@
 			children = (
 				66E2FDE90643B5B80A41F02F /* CommandParserTests.swift */,
 				0377700ED74BC341589380FE /* GraderChainTests.swift */,
+				BD230F49191A0602122879EE /* ReviewQueueTests.swift */,
 				B40DB7649CE882445B185545 /* SM2SchedulerTests.swift */,
 			);
 			path = EarCardsTests;
@@ -313,10 +320,12 @@
 			isa = PBXGroup;
 			children = (
 				54F450D254A9B9463ECD52E5 /* AnswerGrader.swift */,
+				D33BF32E4D00DD1907699E8F /* EditDistance.swift */,
 				E4C201762101812F8B6F98D0 /* EmbeddingGrader.swift */,
 				D8B8B46EAB432FE92845B9A9 /* FoundationModelGrader.swift */,
 				5DFCFA6BE90CCA2C554C1F51 /* FuzzyGrader.swift */,
 				E57B3D5E95E25E8346949586 /* GraderChain.swift */,
+				4EF7DF97D275F09FEE32B021 /* Metaphone.swift */,
 				AEEBD8069975C6D66D6B7F0C /* PhoneticGrader.swift */,
 				C49B77498254BC0AD962A842 /* TextNormalizer.swift */,
 			);
@@ -440,6 +449,7 @@
 				8D755FE14D60FC1BEFE19264 /* DeckListView.swift in Sources */,
 				6942A60E03DCF02F628E34D3 /* EarCardsApp.swift in Sources */,
 				8A17C5F483C3B9D781EEC059 /* Earcons.swift in Sources */,
+				97982A4D5F7F9F5A270D4134 /* EditDistance.swift in Sources */,
 				9A6CBEEF0007AE64CF007A8C /* EmbeddingGrader.swift in Sources */,
 				EC61CF7F2C5AEA052A76FBBC /* FoundationModelGrader.swift in Sources */,
 				06ADD70F3C90928577EC1929 /* FuzzyGrader.swift in Sources */,
@@ -447,6 +457,7 @@
 				7ABCBC1350E5595F6E99EA67 /* HomeView.swift in Sources */,
 				3E500FC1CA868BF886E573C6 /* InputController.swift in Sources */,
 				68B782405B509FFD195539A6 /* LegacySFTranscriber.swift in Sources */,
+				18DD790C3845C9F66E7B09E1 /* Metaphone.swift in Sources */,
 				4475227B5B8DCC43244A3B34 /* Models.swift in Sources */,
 				7B99FAC3D06FCABD30533C68 /* PhoneticGrader.swift in Sources */,
 				E4376376900216B4C02A17AE /* PocketModeController.swift in Sources */,
@@ -474,6 +485,7 @@
 			files = (
 				EC130972862CCD661B413925 /* CommandParserTests.swift in Sources */,
 				41308BC543C37DA26DB053B7 /* GraderChainTests.swift in Sources */,
+				0140039D0A734EC817618725 /* ReviewQueueTests.swift in Sources */,
 				188B76DAE6DDA543EE0F2815 /* SM2SchedulerTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
