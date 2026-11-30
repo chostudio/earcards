@@ -1,30 +1,55 @@
 import SwiftUI
 import SwiftData
 
-/// Minimal start screen: one huge "Start review" button (VoiceOver friendly), plus decks and settings.
+/// Minimal start screen: one huge "Start review" button (VoiceOver friendly), plus decks and
+/// settings. Sample decks are loaded on first launch so a review can start in one tap.
 struct HomeView: View {
+    @Environment(AppState.self) private var appState
+    @Environment(\.modelContext) private var modelContext
     @Query private var decks: [Deck]
-    @State private var showingSession = false
+    @Query private var cards: [Card]
 
     var body: some View {
+        @Bindable var appState = appState
         NavigationStack {
             VStack(spacing: 24) {
                 Button {
-                    showingSession = true
+                    appState.isSessionActive = true
                 } label: {
-                    Text("Start Review")
-                        .font(.largeTitle.bold())
-                        .frame(maxWidth: .infinity, minHeight: 200)
+                    VStack(spacing: 12) {
+                        Image(systemName: "headphones")
+                            .font(.system(size: 56, weight: .semibold))
+                        Text("Start Review")
+                            .font(.largeTitle.bold())
+                        Text("\(cards.count) cards")
+                            .font(.title3)
+                    }
+                    .frame(maxWidth: .infinity, minHeight: 260)
                 }
                 .buttonStyle(.borderedProminent)
+                .buttonBorderShape(.roundedRectangle(radius: 32))
                 .accessibilityHint("Starts a hands-free review. You can put your phone in your pocket.")
 
-                NavigationLink("Decks (\(decks.count))") { DeckListView() }
-                NavigationLink("Settings") { SettingsView() }
+                NavigationLink { DeckListView() } label: {
+                    Label("Decks (\(decks.count))", systemImage: "rectangle.stack")
+                        .font(.title2)
+                        .frame(maxWidth: .infinity, minHeight: 64)
+                }
+                .buttonStyle(.bordered)
+
+                NavigationLink { SettingsView() } label: {
+                    Label("Settings", systemImage: "gearshape")
+                        .font(.title2)
+                        .frame(maxWidth: .infinity, minHeight: 64)
+                }
+                .buttonStyle(.bordered)
             }
             .padding()
             .navigationTitle("EarCards")
-            .fullScreenCover(isPresented: $showingSession) { SessionView() }
+            .fullScreenCover(isPresented: $appState.isSessionActive) { SessionView(cards: cards) }
+            .task {
+                if decks.isEmpty { DeckImporter().loadSamples(into: modelContext) }
+            }
         }
     }
 }

@@ -7,12 +7,23 @@ struct SettingsView: View {
     var body: some View {
         @Bindable var appState = appState
         Form {
-            Picker("Listening", selection: $appState.inputMode) {
-                Text("Hold to talk").tag(AppState.InputMode.pushToTalk)
-                Text("Always listening").tag(AppState.InputMode.alwaysListening)
+            Section {
+                Picker("Listening", selection: $appState.inputMode) {
+                    Text("Always listening").tag(AppState.InputMode.alwaysListening)
+                    Text("Hold to talk").tag(AppState.InputMode.pushToTalk)
+                }
+                .pickerStyle(.inline)
+            } footer: {
+                Text("Always listening lets you talk any time, even over the app. Hold to talk is more reliable in noisy places.")
             }
-            Slider(value: $appState.speechRate, in: 0.5...1.5) { Text("Speech rate") }
-            Toggle("Pocket mode", isOn: $appState.pocketModeEnabled)
+            Section("Speech rate") {
+                Slider(value: $appState.speechRate, in: 0.5...1.6, step: 0.05) { Text("Speech rate") }
+            }
+            Section {
+                Toggle("Pocket mode", isOn: $appState.pocketModeEnabled)
+            } footer: {
+                Text("Keeps the screen from locking and turns it off when the phone is in your pocket, so the review keeps going.")
+            }
         }
         .navigationTitle("Settings")
     }
