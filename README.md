@@ -4,7 +4,7 @@
 
 Built for the Swift Student Challenge 2027. Everything runs **on-device and offline**: no accounts, no network, no API keys.
 
-> Status: **architecture scaffold.** The types and protocols are in place and the project compiles. Most bodies are `// TODO`. See [Roadmap](#roadmap).
+> Status: **first full implementation, not yet tested on a device.** Every roadmap milestone is written and compiles (Swift 6, iOS 26). The pure logic (grading, scheduling, command parsing) is covered by 24 passing unit tests. Audio, speech and barge-in still need a real iPhone: see [Device test checklist](#device-test-checklist).
 
 ---
 
@@ -127,7 +127,7 @@ There are two input modes, behind one `InputController` protocol.
 
 ### 2. Speech to text (on-device)
 
-- **Primary:** iOS 26 `SpeechAnalyzer` + `SpeechTranscriber`. It is fast, on-device and built for live audio, and the model is installed through `AssetInventory`.
+- **Primary:** iOS 26 `SpeechAnalyzer` + `SpeechTranscriber`. It is fast, on-device and built for live audio. The language model is an on-device asset installed through `AssetInventory`: **the first run may download it** if it isn't already on the device. Run the app once on Wi-Fi before going offline (or before a demo).
 - **Fallback:** `SFSpeechRecognizer` with `requiresOnDeviceRecognition = true`. It covers devices where `SpeechTranscriber.isAvailable` is false, and decks with unusual vocabulary: it supports `contextualStrings`, so the deck's answers can bias recognition, which SpeechAnalyzer currently cannot do.
 - `DictationTranscriber` (iOS 27) is a candidate to evaluate.
 
@@ -139,13 +139,15 @@ There are two input modes, behind one `InputController` protocol.
 
 Speech recognition is imperfect, and people phrase answers differently, so grading is a chain of graders that runs cheapest first. Each grader returns a confident verdict, or `nil` for "not sure, ask the next one".
 
-1. **`TextNormalizer`:** lowercase, strip punctuation and diacritics, spell out numbers ("2" and "two"), expand contractions, drop articles.
-2. **`FuzzyGrader`:** exact match, any listed alternate, or a small token edit distance.
-3. **`PhoneticGrader`:** Double Metaphone codes catch mishearings ("their" vs "there", "my toe condria").
+1. **`TextNormalizer`:** lowercase, strip punctuation and diacritics, spell out numbers ("2" becomes "two", "1945" becomes "nineteen forty five"), expand contractions, drop articles and fillers.
+2. **`FuzzyGrader`:** exact match, any listed alternate, the answer inside a short hedge ("I think it's..."), or a small edit distance. "Not X" is never accepted as X.
+3. **`PhoneticGrader`:** Metaphone codes catch mishearings ("their" vs "there", "my toe condria").
 4. **`EmbeddingGrader`:** `NLEmbedding` sentence similarity, for paraphrased definitions.
 5. **`FoundationModelGrader`:** Apple's on-device Foundation Models, using guided generation into a `@Generable` verdict with one spoken feedback sentence. It runs only when everything above is unsure, and only on Apple Intelligence devices.
 
-Verdicts (correct, partial, wrong) map to SM-2 grades: Good, Hard, Again. "Mark hard" and "mark easy" override the mapping.
+Verdicts (correct, partial, wrong) map to SM-2 grades: Good, Hard, Again. "Mark hard" and "mark easy" override the mapping. If no grader is confident, the most hopeful tentative result is used, so a "close" still counts as partial.
+
+When a card's answer is itself a command word (for example "back", or "easy"), saying it while the app waits for an answer is graded, not obeyed.
 
 ### 5. Screen on, pocket, and the lock screen
 
@@ -177,18 +179,35 @@ SM-2 on each card's `SRSState` (ease, interval, repetitions, due date). Due card
 
 ## Roadmap
 
-1. **Audio + TTS:** `AudioSessionManager`, `AudioEngineHub`, `Speaker` on the player node. The sample deck reads aloud.
-2. **Hold to talk:** `PushToTalkInput` + `SpeechAnalyzerTranscriber` (+ `LegacySFTranscriber` fallback).
-3. **Grading + SRS:** normalizer, fuzzy, phonetic, embedding, `GraderChain`, `SM2Scheduler`, with unit tests.
-4. **Commands + full loop:** `CommandParser` (tests), `SessionCoordinator` wiring.
-5. **Always listening:** voice processing, VAD, barge-in.
-6. **Pocket & lock screen:** `PocketModeController`, `RemoteCommandController`, background audio.
-7. **Foundation Models grader**, then the **App Intent**.
+- [x] **Audio + TTS:** `AudioSessionManager`, `AudioEngineHub`, `Speaker` on the player node, earcons
+- [x] **Hold to talk:** `PushToTalkInput` + `SpeechAnalyzerTranscriber` (+ `LegacySFTranscriber` fallback)
+- [x] **Grading + SRS:** normalizer, fuzzy, Metaphone, embedding, Foundation Models, `GraderChain`, `SM2Scheduler`, `ReviewQueue` (unit tested)
+- [x] **Commands + full loop:** `CommandParser` (unit tested), `SessionCoordinator`
+- [x] **Always listening:** voice processing, adaptive VAD with pre-roll, barge-in
+- [x] **Pocket & lock screen:** `PocketModeController`, `RemoteCommandController`, background audio
+- [x] **App Intent:** "Start my EarCards review"
+- [ ] Device testing and tuning (below)
+- [ ] Deck editor (edit single cards), per-deck answer language, FSRS
 
-### Needs testing on a real device
-- Echo cancellation quality with the iPhone speaker at full volume (barge-in reliability)
-- SpeechAnalyzer continuing after the screen locks
-- Recognition accuracy for short one-word answers
+### Device test checklist
+1. **Hold to talk:** hold, say the answer, let go. You should hear a correct or wrong chime and feedback.
+2. **Always listening:** answer while the question is still being read. The app's voice should cut off immediately.
+3. **Barge-in false triggers:** stay silent with the speaker at full volume. The app's own voice must not trigger listening. If it does, raise `playbackRatio` in `VoiceActivityDetector`.
+4. **Commands:** next, back, replay, loop, slower, faster, "I don't know", "mark easy", pause / resume, "how many left", stop.
+5. **Pocket mode:** start a session, cover the top of the screen or put the phone in a pocket. The screen should go dark and the session keep going.
+6. **Lock screen:** start a session, press the side button. Speaking and listening should continue (orange mic dot).
+7. **AirPods:** a single press should pause or resume; a double press should skip to the next card.
+8. **Siri:** "Start my EarCards review".
+
+## Tests
+
+The pure logic (grading, SM-2, queue, command parsing) runs on the Mac without a simulator:
+
+```sh
+./Scripts/logic-tests.sh
+```
+
+With an iOS 26+ simulator installed, the same tests also run in Xcode (`EarCardsTests`).
 
 ## Build
 
