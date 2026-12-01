@@ -43,8 +43,29 @@ App:  "Three cards left."
 | "pause" / "resume" | Pause the session |
 | "how many left" | Cards remaining |
 | "stop", "I'm done" | End the session |
+| "help", "what can I say" | Hear the command list |
 
 Phrases are listed in [`EarCards/Commands/CommandLexicon.json`](EarCards/Commands/CommandLexicon.json). The parser only treats a whole short utterance as a command, so an answer like "next of kin" is graded as an answer.
+
+## Making decks
+
+Decks can be made three ways, and every step works by voice:
+
+- **Build decks by voice** (Decks screen) or **Add cards by voice** (inside a deck): a spoken conversation. EarCards asks "Say new deck, or the name of a deck to edit", then "Say add card, rename, or done". To add a card it asks for the question, then the answer, reads both back, and waits for **save**, **redo** or **discard**. Saying **done** saves the card and stops.
+- **Typing, with a mic on every field:** **+** makes a new deck (name and answer style), the pencil renames a deck, **Add card** opens the card editor, and tapping a card edits it. Each text field has a mic button that asks for the field out loud and fills it.
+- **Import:** paste a Quizlet export.
+
+A deck's **answer style** is either *short answers* (exact recall, graded by the chain below) or *explain in my own words* (graded on ideas by Apple Intelligence; see [Explain decks](#explain-decks)).
+
+## Sample decks
+
+| Deck | Cards | Style |
+|---|---|---|
+| Biology Basics | 5 | short answers |
+| Spanish Greetings | 4 | short answers, answered in Spanish |
+| World Capitals | 10 | short answers |
+| **System Design** | 26 | explain: scenario to component ("the feed is read 100 times per write, what do you add?"), component to scenario ("when would you use consistent hashing?"), and definitions in your own words (CAP, ACID, SLA/SLO/SLI) |
+| **Common Bugs** | 19 | explain: each question describes the code (a service on two servers, a function's steps, a Python default argument) and you say what's wrong and how to fix it. Race conditions across processes, idempotency, cache races, money and time math, mutation during iteration, N+1 queries, pagination, retries, webhook signatures |
 
 ---
 
@@ -147,6 +168,23 @@ Speech recognition is imperfect, and people phrase answers differently, so gradi
 
 Verdicts (correct, partial, wrong) map to SM-2 grades: Good, Hard, Again. "Mark hard" and "mark easy" override the mapping. If no grader is confident, the most hopeful tentative result is used, so a "close" still counts as partial.
 
+#### Explain decks
+
+For decks in the *explain* style, `ExplanationGrader` replaces the chain. Apple's on-device model gets the question, the model answer and the card's key points, and judges ideas rather than wording (naming a concept is not explaining it; naming a bug is not fixing it). Answers under six words are capped at partial. A partial verdict names the missed key points (one short model check per point); a correct verdict also reads the key points back, because the model is lenient with incomplete answers. Long answers use the long-form `SpeechTranscriber` and the VAD waits for a two second pause.
+
+Without Apple Intelligence, a key-point coverage check (content words matched by stem) stands in.
+
+Measured with `Scripts/speech-harness.sh explain` on a good, an incomplete and a wrong answer for **every card** in both decks (135 answers), plus 24 fresh answers written after tuning:
+
+| Grader | Good answers marked correct | Wrong answers marked correct | Incomplete answers marked partial |
+|---|---|---|---|
+| Apple Intelligence (final prompt) | **45 / 45**, fresh 8 / 8 | **1 / 45**, fresh 0 / 8 | 38 / 45, fresh 2 / 8 |
+| Same prompt without the "naming is not explaining" rule | 45 / 45 | 0 / 45 (2 graded partial) | 17 / 45 |
+| Per-key-point checks only | 31 / 45 | 0 / 45 | 20 / 45 |
+| Offline coverage fallback | 43 / 45, fresh 6 / 8 | 1 / 45, fresh 2 / 8 | 27 / 45, fresh 5 / 8 |
+
+Speaking the fresh answers with `say` and transcribing them first gave the same verdicts (about 1.5 s per answer on an M-series Mac, including recognition).
+
 When a card's answer is itself a command word (for example "back", or "easy"), saying it while the app waits for an answer is graded, not obeyed.
 
 ### 5. Screen on, pocket, and the lock screen
@@ -211,6 +249,8 @@ What testing changed:
 
 The remaining misses are mostly a UK voice heard by the US-English model ("loop" heard as "blue", "pause" as "cause"). Longer phrasings like "loop this" and "pause it" work for every voice.
 
+| Voice deck builder: 12 phrases (commands, a deck name, a question) x 4 voices | **48 / 48** parsed correctly |
+
 ### Device test checklist
 1. **Hold to talk:** hold, say the answer, let go. You should hear a correct or wrong chime and feedback.
 2. **Always listening:** answer while the question is still being read. The app's voice should cut off immediately.
@@ -220,6 +260,8 @@ The remaining misses are mostly a UK voice heard by the US-English model ("loop"
 6. **Lock screen:** start a session, press the side button. Speaking and listening should continue (orange mic dot).
 7. **AirPods:** a single press should pause or resume; a double press should skip to the next card.
 8. **Siri:** "Start my EarCards review".
+9. **Build by voice:** Decks, Build decks by voice: say "new deck", a name, "add card", a question, an answer, "save", then "done". The deck should appear with the card.
+10. **Explain deck:** review System Design. Give one full answer, one vague answer, and one wrong answer; they should be graded correct, partial and wrong.
 
 ## Tests
 

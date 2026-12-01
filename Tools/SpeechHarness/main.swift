@@ -4,6 +4,8 @@
 //   harness transcribe <audio>...        print the transcript of each file
 //   harness cases <cases.json>           transcribe, parse and grade a list of test cases
 //   harness vad <audio>                  print VAD start/end events with timestamps
+//   harness explain <deck.json> <answers.json>   grade good/partial/wrong answers for every card
+//   harness builder <audio>...           transcribe and parse voice deck builder replies
 @preconcurrency import AVFoundation
 import Foundation
 
@@ -117,6 +119,56 @@ case "vad":
         time += Double(chunk.frameLength) / 48_000
     }
     print(String(format: "end %.2fs", time))
+
+case "explain":
+    // OFFLINE=1 forces the coverage fallback; AUDIO=1 speaks each answer with `say` and
+    // transcribes it with the long-form recognizer first (end to end).
+    struct DeckFile: Codable { struct C: Codable { var front: String; var back: String; var keyPoints: [String]? }; var cards: [C] }
+    struct Answers: Codable { var card: Int; var good: String; var partial: String; var wrong: String }
+    let rest = Array(args.dropFirst())
+    let deck = try JSONDecoder().decode(DeckFile.self, from: Data(contentsOf: URL(fileURLWithPath: rest[0])))
+    let answers = try JSONDecoder().decode([Answers].self, from: Data(contentsOf: URL(fileURLWithPath: rest[1])))
+    let env = ProcessInfo.processInfo.environment
+    let grader = ExplanationGrader(useModel: env["OFFLINE"] != "1")
+    let audio = env["AUDIO"] == "1"
+    var transcriber: (any Transcriber)?
+    if audio {
+        transcriber = await TranscriberFactory.make(locale: Locale(identifier: "en-US"), kind: .speech)
+        try await transcriber!.prepare()
+    }
+    var matrix: [String: Int] = [:]
+    var exact = 0, total = 0
+    let started = Date()
+    for a in answers {
+        let card = deck.cards[a.card]
+        let input = ExplanationGrader.Card(question: card.front, answer: card.back, keyPoints: card.keyPoints ?? [])
+        for (kind, text) in [("correct", a.good), ("partial", a.partial), ("wrong", a.wrong)] {
+            var spoken = text
+            if audio, let transcriber {
+                let file = NSTemporaryDirectory() + "explain-\(a.card)-\(kind).aiff"
+                let say = Process()
+                say.executableURL = URL(fileURLWithPath: "/usr/bin/say")
+                say.arguments = ["-o", file, text]
+                try say.run(); say.waitUntilExit()
+                spoken = try await transcribe(file, transcriber: transcriber)
+            }
+            let result = await grader.grade(input, spoken: spoken)
+            total += 1
+            if result.verdict.rawValue == kind { exact += 1 }
+            matrix["\(kind)->\(result.verdict.rawValue)", default: 0] += 1
+            let mark = result.verdict.rawValue == kind ? "ok  " : "MISS"
+            print("\(mark) card \(a.card) \(kind) -> \(result.verdict.rawValue)\(audio ? "  heard: \"\(spoken)\"" : "")  | \(result.feedback ?? "")")
+        }
+    }
+    print("\n\(exact)/\(total) exact, \(String(format: "%.1f", Date().timeIntervalSince(started) / Double(total)))s per answer")
+    for key in matrix.keys.sorted() { print("  \(key): \(matrix[key]!)") }
+
+case "builder":
+    let transcriber = await makeTranscriber()
+    for path in args.dropFirst() {
+        let text = try await transcribe(path, transcriber: transcriber, contextual: BuilderReply.allPhrases)
+        print("\((path as NSString).lastPathComponent)  heard: \"\(text)\"  ->  \(BuilderReply.parse(text))")
+    }
 
 default:
     print("usage: harness transcribe <audio>... | cases <cases.json> | vad <audio> [playback]")

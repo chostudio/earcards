@@ -8,8 +8,8 @@ rm -rf "$WORK"
 mkdir -p "$WORK/Sources/EarCards" "$WORK/Tests/EarCardsTests"
 
 cp "$ROOT"/EarCards/Grading/*.swift "$ROOT"/EarCards/SRS/*.swift \
-   "$ROOT"/EarCards/Commands/*.swift "$WORK/Sources/EarCards/"
-cp "$ROOT"/EarCardsTests/{GraderChainTests,SM2SchedulerTests,ReviewQueueTests,CommandParserTests}.swift "$WORK/Tests/EarCardsTests/"
+   "$ROOT"/EarCards/Commands/*.swift "$ROOT"/EarCards/Features/DeckEditor/BuilderReply.swift "$WORK/Sources/EarCards/"
+cp "$ROOT"/EarCardsTests/{GraderChainTests,SM2SchedulerTests,ReviewQueueTests,CommandParserTests,VoiceBuilderTests,ExplanationGraderTests}.swift "$WORK/Tests/EarCardsTests/"
 
 cat > "$WORK/Package.swift" <<'PKG'
 // swift-tools-version: 6.0

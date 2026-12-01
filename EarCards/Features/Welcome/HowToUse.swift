@@ -41,6 +41,6 @@ enum HowToUse {
         let stepText = steps.enumerated()
             .map { "Step \($0.offset + 1). \($0.element.title). \($0.element.detail)" }
             .joined(separator: " ")
-        return "Welcome to EarCards, flashcards you can study by ear. \(stepText) \(spokenCommandList) Say help any time during a review to hear the commands again. Three sample decks are ready: Biology Basics, Spanish Greetings, and World Capitals. Tap Get started when you're ready."
+        return "Welcome to EarCards, flashcards you can study by ear. \(stepText) \(spokenCommandList) Say help any time during a review to hear the commands again. Five sample decks are ready, including System Design and Common Bugs, where you explain answers in your own words. To make your own deck, open Decks and tap Build decks by voice. Tap Get started when you're ready."
     }
 }

@@ -37,6 +37,7 @@ final class SessionCoordinator {
     @ObservationIgnored private let earcons: EarconPlayer
     @ObservationIgnored private let parser = CommandParser.bundled()
     @ObservationIgnored private let chain = GraderChain.standard
+    @ObservationIgnored private let explainer = ExplanationGrader()
     @ObservationIgnored private let scheduler = SM2Scheduler()
     @ObservationIgnored private let normalizer = TextNormalizer()
     @ObservationIgnored private let pocket = PocketModeController()
@@ -85,7 +86,7 @@ final class SessionCoordinator {
         sessionLog.info("start: audio running")
         startupDetail = "Loading speech recognition…"
         let language = available.first?.deck?.recognitionLanguage ?? "en-US"
-        guard let transcriber = await transcriber(for: language) else {
+        guard let transcriber = await transcriber(for: language, kind: Self.recognizerKind(for: available.first)) else {
             fail("Speech recognition is not available. Check Settings, Privacy, Speech Recognition.")
             return
         }
@@ -127,7 +128,9 @@ final class SessionCoordinator {
         sessionLog.info("start: speaking intro, \(count) cards")
         startupDetail = ""
         flow = Task {
-            await say("\(count) \(count == 1 ? "card" : "cards"). Say next, back, replay, or stop at any time.")
+            let explains = available.contains { $0.deck?.gradingStyle == .explain }
+            let tip = explains ? " Explain answers in your own words; I'll wait for a two second pause." : ""
+            await say("\(count) \(count == 1 ? "card" : "cards"). Say next, back, replay, or stop at any time.\(tip)")
             guard !Task.isCancelled else { return }
             presentCurrent()
         }
@@ -164,23 +167,33 @@ final class SessionCoordinator {
         }
     }
 
-    /// Switches recognition to the card's answer language (for example Spanish answers).
+    /// Switches recognition to the card's answer language (for example Spanish answers), and to
+    /// the long-form recognizer with more patience for explain decks.
     private func useRecognizer(for card: Card) async {
         let language = card.deck?.recognitionLanguage ?? "en-US"
-        guard let input, let transcriber = await transcriber(for: language), input.transcriber !== transcriber else { return }
+        (input as? AlwaysListeningInput)?.setLongAnswers(card.deck?.gradingStyle == .explain)
+        guard let input, let transcriber = await transcriber(for: language, kind: Self.recognizerKind(for: card)),
+              input.transcriber !== transcriber else { return }
         input.transcriber = transcriber
     }
 
-    private func transcriber(for language: String) async -> (any Transcriber)? {
-        if let existing = transcribers[language] { return existing }
-        let made = await TranscriberFactory.make(locale: Locale(identifier: language))
+    /// Short answers and commands: dictation biased toward the deck's answers. Explanations: the
+    /// long-form speech recognizer, which was more accurate on long sentences in testing.
+    private static func recognizerKind(for card: Card?) -> SpeechAnalyzerTranscriber.Kind {
+        card?.deck?.gradingStyle == .explain ? .speech : .dictation
+    }
+
+    private func transcriber(for language: String, kind: SpeechAnalyzerTranscriber.Kind) async -> (any Transcriber)? {
+        let key = "\(language)|\(kind.rawValue)"
+        if let existing = transcribers[key] { return existing }
+        let made = await TranscriberFactory.make(locale: Locale(identifier: language), kind: kind)
         sessionLog.info("transcriber \(String(describing: type(of: made))) for \(language): preparing")
         do { try await made.prepare() } catch {
             sessionLog.error("transcriber prepare failed: \(error.localizedDescription)")
             return nil
         }
         sessionLog.info("transcriber prepared")
-        transcribers[language] = made
+        transcribers[key] = made
         return made
     }
 
@@ -194,7 +207,13 @@ final class SessionCoordinator {
         speaker.stop()
         state = .grading(cardID: card.id, transcript: transcript)
         flow = Task {
-            let result = await chain.grade(spoken: transcript, expected: card.back, alternates: card.alternates)
+            let result: GradeResult
+            if card.deck?.gradingStyle == .explain {
+                result = await explainer.grade(.init(question: card.front, answer: card.back, keyPoints: card.keyPoints),
+                                               spoken: transcript)
+            } else {
+                result = await chain.grade(spoken: transcript, expected: card.back, alternates: card.alternates)
+            }
             guard !Task.isCancelled else { return }
             record(card, verdict: result.verdict, transcript: transcript)
             earcons.play(result.verdict == .correct ? .correct : result.verdict == .partial ? .partial : .wrong)

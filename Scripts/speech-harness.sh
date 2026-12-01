@@ -8,7 +8,7 @@ mkdir -p "$WORK/Sources/Harness"
 find "$WORK/Sources/Harness" -name "*.swift" -delete
 cp "$ROOT"/EarCards/Grading/*.swift "$ROOT"/EarCards/SRS/*.swift "$ROOT"/EarCards/Commands/*.swift \
    "$ROOT"/EarCards/Speech/{Transcriber,SpeechAnalyzerTranscriber,LegacySFTranscriber,VoiceActivityDetector}.swift \
-   "$ROOT"/EarCards/Audio/BufferConverter.swift "$ROOT"/Tools/SpeechHarness/main.swift "$WORK/Sources/Harness/"
+   "$ROOT"/EarCards/Audio/BufferConverter.swift "$ROOT"/EarCards/Features/DeckEditor/BuilderReply.swift "$ROOT"/Tools/SpeechHarness/main.swift "$WORK/Sources/Harness/"
 cp "$ROOT"/EarCards/Commands/CommandLexicon.json "$WORK/Sources/Harness/"
 cat > "$WORK/Package.swift" <<'PKG'
 // swift-tools-version: 6.0

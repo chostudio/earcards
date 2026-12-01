@@ -34,6 +34,16 @@ final class AlwaysListeningInput: InputController {
         pipeline.vad.setPlaybackActive(active)
     }
 
+    /// Long answers wait for a 2 second pause (and allow a minute of talking); short answers end
+    /// after 0.7 seconds of silence.
+    func setLongAnswers(_ long: Bool) {
+        setPause(ms: long ? 2_000 : 700, maxUtteranceMs: long ? 60_000 : 12_000)
+    }
+
+    func setPause(ms: Double, maxUtteranceMs: Double) {
+        pipeline.vad.setTiming(endSilenceMs: ms, maxUtteranceMs: maxUtteranceMs)
+    }
+
     func activate() async throws {
         pipeline.onEvent = { [weak self] event in
             Task { @MainActor in self?.handle(event) }

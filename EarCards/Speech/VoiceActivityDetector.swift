@@ -28,6 +28,14 @@ final class VoiceActivityDetector: @unchecked Sendable {
     private var utteranceMs: Double = 0
     private var playbackActive = false
 
+    /// Patience for long answers: explanations need longer thinking pauses than one-word recall.
+    func setTiming(endSilenceMs: Double, maxUtteranceMs: Double) {
+        lock.withLock {
+            self.endSilenceMs = endSilenceMs
+            self.maxUtteranceMs = maxUtteranceMs
+        }
+    }
+
     func setPlaybackActive(_ active: Bool) {
         lock.withLock { playbackActive = active }
     }
